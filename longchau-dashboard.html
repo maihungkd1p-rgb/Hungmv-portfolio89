@@ -46,22 +46,42 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Be Vietnam Pro', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
     background: var(--page-surface); color: var(--text-main); font-size: 14px; line-height: 1.55;
   }
-  .template-switcher {
-    background: #090d16; color: #f8fafc; padding: 8px 20px; display: flex;
-    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    border-bottom: 2px solid #1e73be;
+  button, .nav-item, summary {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .template-switcher .lbl { font-size: 12px; font-weight: 600; color: #cbd5e1; }
-  .tpl-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  button:active, .nav-item:active { transform: scale(0.97); }
+  button:focus-visible, .nav-item:focus-visible, summary:focus-visible {
+    outline: 2px solid #1967d2; outline-offset: 2px;
+  }
+  .theme-menu-wrap { position: relative; display: inline-flex; }
+  .btn-theme-menu {
+    background: #ffffff; color: #0f3d8a; border: 1px solid #cbd5e1; padding: 6px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-theme-menu:hover { background: #eff6ff; border-color: #1e73be; }
+  .theme-popover {
+    display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 256px;
+    background: #ffffff; border: 1px solid rgba(15,23,42,0.12); border-radius: 12px;
+    padding: 8px; box-shadow: 0 14px 32px rgba(15,23,42,0.16); z-index: 1100;
+    transform-origin: top right;
+  }
+  .theme-popover.open { display: flex; flex-direction: column; gap: 4px; }
+  .theme-popover .pop-title {
+    font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 4px 8px 6px; border-bottom: 1px solid #e2e8f0; margin-bottom: 4px;
+  }
   .tpl-btn {
-    background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 5px 11px;
-    border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    background: #f8fafc; color: #1e293b; border: 1px solid transparent; padding: 7px 10px;
+    border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; width: 100%;
   }
-  .tpl-btn.active { background: #1e73be; color: #f8fafc; border-color: #60a5fa; font-weight: 700; }
-  .app-shell { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 42px); }
+  .tpl-btn:hover { background: #eff6ff; color: #0f3d8a; border-color: #bfdbfe; }
+  .tpl-btn.active { background: #0f3d8a; color: #ffffff; border-color: #0f3d8a; font-weight: 700; }
+  .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
   :root[data-template="warehouse_brown"] .app-shell { grid-template-columns: 1fr; }
   :root[data-template="warehouse_brown"] .left-sidebar { display: none; }
   @media (max-width: 1180px) { .app-shell { grid-template-columns: 1fr; } .left-sidebar { display: none; } }
@@ -100,21 +120,24 @@
     border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11.5px;
   }
   .mini-stat:last-child { border-bottom: none; }
-  .main-canvas { background: var(--page-surface); padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .main-canvas { background: var(--page-surface); padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
   :root[data-template="mda_softblue"] .main-canvas {
-    background: #ffffff; margin: 14px; border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(15,61,138,0.10); padding: 18px 22px 26px;
+    background: #ffffff; margin: 16px; border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15,61,138,0.08); padding: 20px 24px 28px;
   }
   .top-header-bar {
-    background: var(--banner-surface); color: var(--banner-ink); padding: 12px 18px; border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.06); display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: nowrap; gap: 14px;
+    background: var(--banner-surface); color: var(--banner-ink); padding: 12px 16px; border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.05); display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: nowrap; gap: 16px;
   }
   @media (max-width: 980px) { .top-header-bar { flex-wrap: wrap; } }
   :root[data-template="zero_paper"] .top-header-bar { border: 1px solid #cbd5e1; box-shadow: none; }
   :root[data-template="mda_softblue"] .top-header-bar { border-bottom: 1px solid #e2e8f0; border-radius: 0; box-shadow: none; padding: 4px 2px 12px; }
-  .top-header-bar h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-  .top-header-bar p { font-size: 12.5px; color: var(--banner-ink); opacity: 0.85; margin-top: 3px; }
+  .top-header-bar h1 {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+    font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .top-header-bar p { font-size: 12.5px; color: var(--banner-ink); opacity: 0.88; margin-top: 4px; }
   .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
   .pill-badge {
     display: inline-block; padding: 5px 11px; border-radius: 999px;
@@ -122,27 +145,71 @@
     font-size: 11.5px; font-weight: 600;
   }
   .mda-tabs-bar {
+    position: sticky; top: 8px; z-index: 60;
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    background: #ffffff; padding: 6px; border-radius: 10px; border: 1px solid #e2e8f0;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 6px 8px; border-radius: 12px; border: 1px solid rgba(15,23,42,0.10);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.06);
   }
-  :root[data-template="zero_paper"] .mda-tabs-bar { background: transparent; border-color: #cbd5e1; }
-  :root[data-template="mda_softblue"] .mda-tabs-bar { background: #f3f5f9; border: 1px solid #dbeafe; border-radius: 999px; padding: 5px 8px; }
+  :root[data-template="zero_paper"] .mda-tabs-bar { background: rgba(251,251,249,0.95); border-color: #cbd5e1; box-shadow: none; }
+  :root[data-template="mda_softblue"] .mda-tabs-bar { background: rgba(248,250,252,0.94); border: 1px solid #dbeafe; border-radius: 999px; padding: 6px 8px; }
   .mda-tab-btn {
-    border: none; background: transparent; color: #334155; padding: 8px 14px; border-radius: 7px;
+    border: none; background: transparent; color: #334155; padding: 8px 14px; border-radius: 8px;
     font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .mda-tab-btn:hover { background: #e2e8f0; color: #0f172a; }
   .mda-tab-btn.active { background: var(--bar-tone); color: #ffffff; font-weight: 700; }
   :root[data-template="mda_softblue"] .mda-tab-btn { border-radius: 999px; }
-  .mda-panel { display: none; flex-direction: column; gap: 14px; }
+  .mda-panel { display: none; flex-direction: column; gap: 16px; }
   .mda-panel.active { display: flex; }
   .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   @media (max-width: 1400px) { .kpi-row { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 768px) { .kpi-row { grid-template-columns: 1fr; } }
   .kpi-box {
-    border-radius: 10px; padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+    border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
   }
+  .kpi-box.kpi-hero { border: 1.5px solid #93c5fd !important; background: #f8fbff !important; }
+  .kpi-box.kpi-hero .k-val { font-size: 26px; color: #0f3d8a; }
+  .kpi-row.kpi-compact { gap: 8px; }
+  .kpi-row.kpi-compact .kpi-box { padding: 8px 12px; border-radius: 10px; }
+  .kpi-row.kpi-compact .kpi-box .k-lbl { font-size: 10px; }
+  .kpi-row.kpi-compact .kpi-box .k-val { font-size: 16px; margin: 2px 0 0; }
+  .kpi-row.kpi-compact .kpi-box .k-sub { display: none; }
+  .deep-drawer {
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+  }
+  .deep-drawer > summary {
+    list-style: none; padding: 12px 16px; font-size: 13.5px; font-weight: 700; color: #0f3d8a;
+    background: #f8fafc; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .deep-drawer > summary::-webkit-details-marker { display: none; }
+  .deep-drawer > summary::after { content: '▸ Mở xem chi tiết'; font-size: 12px; font-weight: 600; color: #334155; }
+  .deep-drawer[open] > summary { border-bottom: 1px solid #e2e8f0; }
+  .deep-drawer[open] > summary::after { content: '▾ Thu gọn'; }
+  .deep-drawer .drawer-body { padding: 16px; }
+  .next-step-bar {
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding-top: 4px;
+  }
+  .btn-next-step {
+    background: #eff6ff; color: #0f3d8a; border: 1px solid #93c5fd; border-radius: 999px;
+    padding: 8px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-next-step:hover { background: #0f3d8a; color: #ffffff; border-color: #0f3d8a; }
+  .verdict-eyebrow {
+    font-size: 12px; font-weight: 800; color: #0f3d8a;
+    letter-spacing: 0.01em; margin-bottom: 5px;
+  }
+  .delta-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+  }
+  @media (max-width: 768px) { .delta-strip { grid-template-columns: 1fr; } }
+  .delta-pill {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+    font-size: 11.5px; color: #1e293b; font-variant-numeric: tabular-nums;
+  }
+  .delta-pill strong { display: block; font-size: 14px; margin-top: 2px; }
   :root[data-template="ecommerce"] .kpi-box { background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-top-width: 4px; }
   :root[data-template="ecommerce"] .kpi-box.c1,
   :root[data-template="ecommerce"] .kpi-box.c2 { border-top-color: #1967d2; }
@@ -154,16 +221,19 @@
   :root[data-template="warehouse_brown"] .kpi-box { background: #fbfbf9; color: #0f172a; border: 1px solid #e2e8f0; }
   :root[data-template="zero_paper"] .kpi-box { background: transparent; color: #1c1b18; border: 1px solid #cbd5e1; box-shadow: none; }
   :root[data-template="mda_softblue"] .kpi-box { background: transparent; color: #0f172a; border: 1px solid #e2e8f0; box-shadow: none; }
-  .kpi-box .k-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.85; }
-  .kpi-box .k-val { font-size: 24px; font-weight: 700; margin: 4px 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-box .k-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+  .kpi-box .k-val {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+    font-size: 24px; font-weight: 700; margin: 4px 0; line-height: 1.12; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
   .kpi-box .k-sub { font-size: 12px; font-weight: 500; opacity: 0.88; line-height: 1.35; }
-  .grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .grid-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grid-4col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   @media (max-width: 1180px) { .grid-2col, .grid-3col, .grid-4col { grid-template-columns: 1fr; } }
   .chart-card {
-    background: var(--box-surface); border-radius: 10px; border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.05); overflow: hidden; display: flex; flex-direction: column;
+    background: var(--box-surface); border-radius: 16px; border: 1px solid rgba(15,23,42,0.09);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04); overflow: hidden; display: flex; flex-direction: column;
   }
   :root[data-template="zero_paper"] .chart-card { border-color: #cbd5e1; box-shadow: none; }
   :root[data-template="mda_softblue"] .chart-card { border: 1px solid #e2e8f0; box-shadow: none; background: #ffffff; }
@@ -199,9 +269,15 @@
   @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
   .insight-card {
     background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #1e73be;
-    border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #0f172a; line-height: 1.55;
+    border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #0f172a; line-height: 1.55;
   }
-  .insight-card h5 { font-size: 13.5px; font-weight: 700; color: #0f3d8a; margin-bottom: 5px; }
+  .insight-card h5 { font-size: 14px; font-weight: 700; color: #0f3d8a; margin-bottom: 8px; line-height: 1.35; }
+  .insight-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+  .insight-list li { position: relative; padding-left: 14px; color: #1e293b; }
+  .insight-list li::before {
+    content: '•'; position: absolute; left: 0; top: 0; color: #1e73be; font-weight: 800;
+  }
+  .insight-list li strong { color: #0f172a; font-weight: 700; }
   .mx-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
   .mx-tbl th { background: #f1f5f9; color: #1e293b; padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; }
   .mx-tbl td { padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-variant-numeric: tabular-nums; }
@@ -256,7 +332,7 @@
   .flt-btn {
     padding: 4px 10px; border-radius: 5px; border: 1px solid transparent;
     background: transparent; color: #334155; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    transition: all 0.12s ease;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, color 140ms ease;
   }
   .flt-btn:hover:not(:disabled) { background: #e2e8f0; color: #0f3d8a; }
   .flt-btn.active { background: #0f3d8a; color: #ffffff; border-color: #0f3d8a; font-weight: 700; }
@@ -270,7 +346,7 @@
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
     background: #ffffff; color: #475569; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    transition: all 0.12s ease;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .flt-chip:hover { border-color: #1e73be; color: #0f3d8a; }
   .flt-chip.active { background: #eff6ff; color: #0f3d8a; border-color: #93c5fd; font-weight: 700; }
@@ -377,6 +453,15 @@
     .donut-wrap { grid-template-columns: 1fr; justify-items: center; }
     .modal-card { padding: 14px; max-height: 90vh; overflow-y: auto; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    button, .nav-item, summary, .flt-btn, .flt-chip { transition: none !important; transform: none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .mda-tabs-bar { background: #ffffff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  }
+  @media (prefers-contrast: more) {
+    .chart-card, .kpi-box, .decision-box, .mda-tabs-bar, .deep-drawer { border-width: 1.5px !important; border-color: #0f172a !important; }
+  }
   @media (max-width: 350px) {
     .kpi-row { grid-template-columns: 1fr; }
   }
@@ -384,18 +469,7 @@
 </head>
 <body>
 
-<div class="template-switcher">
-  <div class="lbl">🎨 Chọn giao diện xem:</div>
-  <div class="tpl-btns">
-    <button class="tpl-btn active" data-tpl="mda_softblue" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 5: Sáng Thanh Lịch (Mặc định)</button>
-    <button class="tpl-btn" data-tpl="ecommerce" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 1: Bán Lẻ Nhấn Màu</button>
-    <button class="tpl-btn" data-tpl="csat_navy" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 2: Dải Xanh Đậm</button>
-    <button class="tpl-btn" data-tpl="warehouse_brown" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 3: Toàn Màn Hình</button>
-    <button class="tpl-btn" data-tpl="zero_paper" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 4: Nền Giấy Tối Giản</button>
-  </div>
-</div>
-
-<div class="app-shell" id="appShell">
+<div class="app-shell sidebar-collapsed" id="appShell">
   <aside class="left-sidebar" id="leftSidebar">
     <div>
       <div class="sidebar-head-row">
@@ -447,30 +521,42 @@
   <main class="main-canvas">
     <header class="top-header-bar">
       <div class="header-left-wrap">
-        <button class="btn-menu-toggle" id="btnToggleSidebar" type="button" aria-expanded="true" onclick="toggleSidebar()">☰ Ẩn menu</button>
+        <button class="btn-menu-toggle" id="btnToggleSidebar" type="button" aria-expanded="false" onclick="toggleSidebar()">☰ Hiện menu</button>
         <div>
           <h1>FPT Long Châu (2017–Q3/2026) — Cuộc đua chuỗi nhà thuốc Việt Nam</h1>
-          <p>🟢 Số liệu Báo cáo tài chính công bố • 🟡 Số ước lượng / quy đổi • Thẻ 5 là Bảng tính thử</p>
+          <p>🟢 Số liệu công bố chính thức • 🟡 Số ước lượng / quy đổi • Bước 5 là bảng tính thử</p>
         </div>
       </div>
       <div class="header-actions">
         <span class="pill-badge">🟢 BCTC &amp; 🟡 Ước lượng</span>
+        <div class="theme-menu-wrap" id="themeMenuWrap">
+          <button class="btn-theme-menu" id="btnThemeMenu" type="button" aria-expanded="false" onclick="toggleThemePopover()">🎨 Giao diện ▾</button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <div class="pop-title">Chọn giao diện nền sáng</div>
+            <button class="tpl-btn active" data-tpl="mda_softblue" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 5: Sáng Thanh Lịch (Mặc định)</button>
+            <button class="tpl-btn" data-tpl="ecommerce" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 1: Bán Lẻ Nhấn Màu</button>
+            <button class="tpl-btn" data-tpl="csat_navy" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 2: Dải Xanh Đậm</button>
+            <button class="tpl-btn" data-tpl="warehouse_brown" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 3: Toàn Màn Hình</button>
+            <button class="tpl-btn" data-tpl="zero_paper" onclick="switchTemplate(this.dataset.tpl, this)">Mẫu 4: Nền Giấy Tối Giản</button>
+          </div>
+        </div>
         <button class="btn-refresh" id="btnOpenUpdate" onclick="toggleUpdateModal(true)">🔄 Cập nhật Quý mới</button>
       </div>
     </header>
 
-    <nav class="mda-tabs-bar">
-      <button class="mda-tab-btn active" data-tab="tab_overview" onclick="switchTab(this.dataset.tab, this)">1. Toàn cảnh 9 năm Long Châu</button>
-      <button class="mda-tab-btn" data-tab="tab_top3" onclick="switchTab(this.dataset.tab, this)">2. So sánh 3 chuỗi lớn nhất</button>
-      <button class="mda-tab-btn" data-tab="tab_unit_econ" onclick="switchTab(this.dataset.tab, this)">3. Vốn mở shop &amp; Vaccine</button>
-      <button class="mda-tab-btn" data-tab="tab_market" onclick="switchTab(this.dataset.tab, this)">4. Dư địa thị trường 2026–2030</button>
-      <button class="mda-tab-btn" data-tab="tab_simulator" onclick="switchTab(this.dataset.tab, this)">5. Bảng tính thử lời lỗ</button>
+    <nav class="mda-tabs-bar" aria-label="Mạch phân tích 5 bước">
+      <button class="mda-tab-btn active" data-tab="tab_overview" onclick="switchTab(this.dataset.tab, this)">01. Toàn cảnh 9 năm →</button>
+      <button class="mda-tab-btn" data-tab="tab_top3" onclick="switchTab(this.dataset.tab, this)">02. So sánh 3 chuỗi →</button>
+      <button class="mda-tab-btn" data-tab="tab_unit_econ" onclick="switchTab(this.dataset.tab, this)">03. Vốn mở shop &amp; Kho →</button>
+      <button class="mda-tab-btn" data-tab="tab_market" onclick="switchTab(this.dataset.tab, this)">04. Dư địa 2026–2030 →</button>
+      <button class="mda-tab-btn" data-tab="tab_simulator" onclick="switchTab(this.dataset.tab, this)">05. Thử kịch bản lời/lỗ</button>
     </nav>
 
     <section class="kpi-row" id="headlineKpiRow"></section>
 
     <!-- TAB 1: LONG CHAU 9-YEAR OVERVIEW -->
     <div id="tab_overview" class="mda-panel active">
+      <div class="decision-box" id="decTab1"></div>
       <div class="filter-bar" id="tab1FilterBar"></div>
       <section class="grid-2col">
         <div class="chart-card">
@@ -483,12 +569,11 @@
         </div>
       </section>
       <section class="analysis-band">
-        <div class="decision-box" id="decTab1"></div>
         <div class="insight-grid" id="insTab1"></div>
       </section>
-      <div class="chart-card">
-        <div class="card-head"><span id="cardHeadTab1Table">Diễn biến 5 giai đoạn phát triển của FPT Long Châu (2017 – Q3/2026)</span><span style="font-size:12px;font-weight:500;color:#475569;">Nguồn: BCTC FRT</span></div>
-        <div class="card-body">
+      <details class="deep-drawer" id="drawerTab1Table">
+        <summary><span id="cardHeadTab1Table">Diễn biến 5 giai đoạn phát triển của FPT Long Châu (2017 – Q3/2026)</span></summary>
+        <div class="drawer-body">
           <div class="mobile-scroll-hint">← Vuốt ngang để xem đủ các cột bảng →</div>
           <div class="table-scroll">
             <table class="clean-table">
@@ -499,18 +584,21 @@
             </table>
           </div>
         </div>
+      </details>
+      <div class="next-step-bar">
+        <button class="btn-next-step" type="button" onclick="switchTab('tab_top3', null)">Bước tiếp theo: 02. Vì sao đối thủ từng đóng shop hàng loạt? →</button>
       </div>
     </div>
 
     <!-- TAB 2: TOP 3 COMPARISON -->
     <div id="tab_top3" class="mda-panel">
+      <div class="decision-box" id="decTab2"></div>
       <div class="filter-bar" id="tab2FilterBar"></div>
       <div class="chart-card">
         <div class="card-head"><span id="cardHeadTab2Chart">Ba lối đi đối lập: Long Châu mở 1 chiều, Pharmacity hồi sinh chữ V, An Khang thu gọn giữ ngưỡng hòa vốn</span></div>
         <div class="card-body" id="chartTop3Lines"></div>
       </div>
       <section class="analysis-band">
-        <div class="decision-box" id="decTab2"></div>
         <div id="insTab2"></div>
       </section>
       <div class="chart-card">
@@ -527,10 +615,14 @@
           </div>
         </div>
       </div>
+      <div class="next-step-bar">
+        <button class="btn-next-step" type="button" onclick="switchTab('tab_unit_econ', null)">Bước tiếp theo: 03. Soi vốn mở shop, đệm Vaccine &amp; tồn kho FRT →</button>
+      </div>
     </div>
 
     <!-- TAB 3: UNIT ECONOMICS & VACCINE -->
     <div id="tab_unit_econ" class="mda-panel">
+      <div class="decision-box" id="decTab3"></div>
       <section class="grid-2col">
         <div class="chart-card">
           <div class="card-head"><span>Hiệu suất điểm bán: Long Châu gấp 2,36 lần ngưỡng hòa vốn An Khang</span></div>
@@ -542,26 +634,7 @@
         </div>
       </section>
       <section class="analysis-band">
-        <div class="decision-box" id="decTab3"></div>
         <div class="insight-grid" id="insTab3"></div>
-      </section>
-      <section class="grid-2col">
-        <div class="chart-card">
-          <div class="card-head"><span>Vốn mở mới 1 shop (400 triệu – dưới 1 tỷ): Hơn nửa nằm ở tồn kho</span></div>
-          <div class="card-body">
-            <div class="mobile-scroll-hint">← Vuốt ngang để xem đủ các cột bảng →</div>
-            <div class="table-scroll">
-              <table class="clean-table">
-                <thead><tr><th>Hạng mục chi phí mở shop</th><th class="num">Tối thiểu (triệu)</th><th class="num">Tối đa (triệu)</th><th class="num">Tỷ trọng</th></tr></thead>
-                <tbody id="tblCapex"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="chart-card">
-          <div class="card-head"><span>Chuẩn vận hành 1 shop: 40–50 m², 3–5 Dược sĩ, hoàn vốn từ 6 tháng</span></div>
-          <div class="card-body" id="boxUnitBench"></div>
-        </div>
       </section>
       <section class="grid-2col">
         <div class="chart-card">
@@ -573,16 +646,41 @@
           <div class="card-body" id="boxCarryingCost"></div>
         </div>
       </section>
-      <section style="margin-top:12px;">
-        <div class="chart-card">
-          <div class="card-head"><span>Hệ điều hành quản trị tồn kho bán lẻ: 5 chỉ số RACI • Đèn Sàn/Trần • 6 câu hỏi tuần • 6 mắt xích</span></div>
-          <div class="card-body" id="boxInventoryGovernance"></div>
+      <details class="deep-drawer" id="drawerCapexBench">
+        <summary><span>🏗️ Cơ cấu vốn mở mới 1 shop (400 triệu – dưới 1 tỷ) &amp; Chuẩn vận hành 40–50 m²</span></summary>
+        <div class="drawer-body">
+          <section class="grid-2col">
+            <div class="chart-card">
+              <div class="card-head"><span>Vốn mở mới 1 shop (400 triệu – dưới 1 tỷ): Hơn nửa nằm ở tồn kho</span></div>
+              <div class="card-body">
+                <div class="mobile-scroll-hint">← Vuốt ngang để xem đủ các cột bảng →</div>
+                <div class="table-scroll">
+                  <table class="clean-table">
+                    <thead><tr><th>Hạng mục chi phí mở shop</th><th class="num">Tối thiểu (triệu)</th><th class="num">Tối đa (triệu)</th><th class="num">Tỷ trọng</th></tr></thead>
+                    <tbody id="tblCapex"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="card-head"><span>Chuẩn vận hành 1 shop: 40–50 m², 3–5 Dược sĩ, hoàn vốn từ 6 tháng</span></div>
+              <div class="card-body" id="boxUnitBench"></div>
+            </div>
+          </section>
         </div>
-      </section>
+      </details>
+      <details class="deep-drawer" id="drawerInvGov">
+        <summary><span>⚙️ Hệ điều hành quản trị tồn kho bán lẻ: 5 chỉ số RACI • Đèn Sàn/Trần • 6 câu hỏi tuần • 6 mắt xích</span></summary>
+        <div class="drawer-body" id="boxInventoryGovernance"></div>
+      </details>
+      <div class="next-step-bar">
+        <button class="btn-next-step" type="button" onclick="switchTab('tab_market', null)">Bước tiếp theo: 04. Dư địa hơn 80% thị trường 2026–2030 →</button>
+      </div>
     </div>
 
     <!-- TAB 4: MARKET SIZING & 2026-2030 OUTLOOK -->
     <div id="tab_market" class="mda-panel">
+      <div class="decision-box" id="decTab4"></div>
       <section class="grid-2col">
         <div class="chart-card">
           <div class="card-head"><span>Dư địa lớn: Chuỗi hiện đại mới chiếm 8,0% số điểm bán (Long Châu 4,6%)</span></div>
@@ -593,15 +691,18 @@
           <div class="card-body" id="chartMarketSizeUsd"></div>
         </div>
       </section>
-      <div class="decision-box" id="decTab4"></div>
       <div class="chart-card">
         <div class="card-head"><span>Ba động lực giúp chuỗi hiện đại giành thị phần (2026 – 2030)</span></div>
         <div class="card-body" id="boxMarketDrivers"></div>
+      </div>
+      <div class="next-step-bar">
+        <button class="btn-next-step" type="button" onclick="switchTab('tab_simulator', null)">Bước tiếp theo: 05. Kéo thanh trượt thử kịch bản lời/lỗ →</button>
       </div>
     </div>
 
     <!-- TAB 5: BOARDROOM WHAT-IF SIMULATOR -->
     <div id="tab_simulator" class="mda-panel">
+      <div class="decision-box" id="decTab5"></div>
       <div class="sim-grid">
         <div class="chart-card">
           <div class="card-head"><span>Chỉnh 4 thông số kinh doanh để thử kịch bản</span></div>
@@ -632,13 +733,16 @@
           <div class="card-head"><span>Kết quả lời lỗ dự kiến 1 năm (tự tính khi kéo thanh trượt)</span></div>
           <div class="card-body">
             <section class="grid-4col" id="simOutputsRow"></section>
+            <div id="simDeltaStrip"></div>
             <div id="simAlertBox"></div>
             <div id="simBridgeSvg" style="margin-top:14px;"></div>
             <div id="simSafetyMatrix" style="margin-top:14px;"></div>
           </div>
         </div>
       </div>
-      <div class="decision-box" id="decTab5"></div>
+      <div class="next-step-bar">
+        <button class="btn-next-step" type="button" onclick="switchTab('tab_overview', null)">↺ Quay lại Bước 01: Toàn cảnh 9 năm Long Châu</button>
+      </div>
     </div>
 
     <div class="modal-backdrop" id="updateModal" onclick="if(event.target===this)toggleUpdateModal(false)">
@@ -676,10 +780,19 @@
 </div>
 
 <script>
-let CASE_DATA = {"metadata": {"entity_name": "FPT Long Châu (2017–Q3/2026)", "branch_name": "Case Study Chiến Lược 9 Năm (2017 – Q3/2026)", "report_period": "2017 – Q3/2026", "industry_domain": "Bán lẻ Dược phẩm & Tiêm chủng Vaccine", "currency": "VNĐ (Tỷ / Triệu)", "data_source_file": "00_DATA_SOURCES_AND_PROVENANCE.md (Báo cáo tài chính FRT, Thế Giới Di Động, Pharmacity)", "generated_at": "2026-11-25 11:35:00", "data_governance": "🟢 Số liệu Báo cáo tài chính công bố • 🟡 Số ước lượng / quy đổi • Thẻ 5 là Bảng tính thử"}, "ui_config": {"domain_title": "Báo cáo Chiến lược Dược", "theme_title": "Cuộc đua chuỗi nhà thuốc Việt Nam", "default_template": "mda_softblue"}, "headline_kpis": [{"id": "stores_q3_2026", "label": "SHOP NHÀ THUỐC (Q3/2026)", "value": "2.741", "sub": "BCTC Q3/2026 (+244 tiêm chủng = 2.985) • Thực tế T11/2026: ~3.000 shop", "cls": "c1"}, {"id": "vaccine_centers", "label": "TRUNG TÂM TIÊM CHỦNG", "value": "244", "sub": "2024: 126 → 2025: 223 → Q3/2026: 244", "cls": "c2"}, {"id": "rev_9m_2026", "label": "DOANH THU 9 THÁNG 2026", "value": "33.408 tỷ", "sub": "Tăng +35% • Chiếm 69% FPT Retail", "cls": "c3"}, {"id": "rev_per_store_2026", "label": "DOANH THU / SHOP / THÁNG", "value": "1,30 tỷ", "sub": "Gấp 2,36 lần hòa vốn An Khang (550 triệu)", "cls": "c4"}, {"id": "deferred_rev_vaccine", "label": "TIỀN ĐẶT TRƯỚC VACCINE", "value": "716,6 tỷ", "sub": "Đệm vốn 0% lãi vay (30/09/2026)", "cls": "c5"}, {"id": "customers_scale", "label": "KHÁCH HÀNG", "value": "33 triệu", "sub": "Tích hợp Sổ sức khỏe VNeID", "cls": "c6"}], "longchau_timeline": [{"year": "2017-18", "chapter": "1. Khởi đầu", "stores": 20, "vaccine_centers": 0, "revenue_bn": null, "revenue_note": "Chưa tách thuyết minh riêng", "frt_share_pct": null, "avg_rev_store_bn": null, "lc_profit_note": "Đầu tư hạ tầng ban đầu", "frt_pbt_bn": null, "data_tier": "🟡 Số shop công khai (chưa tách doanh thu)", "milestone": "FRT mua lại 4 shop nhà thuốc TP.HCM (2017), lập CTCP FPT Long Châu vốn 100 tỷ (2018)"}, {"year": "2019", "chapter": "1. Khởi đầu", "stores": 32, "vaccine_centers": 0, "revenue_bn": null, "revenue_note": "Chưa tách thuyết minh riêng", "frt_share_pct": null, "avg_rev_store_bn": null, "lc_profit_note": "Chưa có lãi", "frt_pbt_bn": null, "data_tier": "🟡 Số shop công khai (chưa tách doanh thu)", "milestone": "Mở rộng sang Đồng Nai và chính thức tiến ra Hà Nội (tháng 12/2019)"}, {"year": "2020", "chapter": "2. Tăng tốc phủ điểm bán", "stores": 200, "vaccine_centers": 0, "revenue_bn": 1150, "short_rev": "~1.150 tỷ (Ước)", "revenue_note": "~1.100–1.200 tỷ (Ước lượng)", "frt_share_pct": 8.0, "avg_rev_store_bn": 0.95, "lc_profit_note": "Đầu tư mở rộng", "frt_pbt_bn": null, "data_tier": "🟡 Ước lượng báo chí / Nhà đầu tư", "milestone": "Vượt mốc 200 shop tại khoảng 50 tỉnh thành giữa đại dịch"}, {"year": "2021", "chapter": "2. Hòa vốn lịch sử", "stores": 400, "vaccine_centers": 0, "revenue_bn": 3977, "short_rev": "~3.977 tỷ (Suy ngược)", "revenue_note": "~3.977 tỷ (Suy ngược từ mốc 2022)", "frt_share_pct": 17.7, "avg_rev_store_bn": 1.0, "lc_profit_note": "Bắt đầu có lãi nhẹ (~5 tỷ)", "frt_pbt_bn": null, "data_tier": "🟡 Suy ngược từ Báo cáo tài chính 2022", "milestone": "Đạt 400 shop tại 53 tỉnh; chuỗi hiện đại hiếm hoi có lãi sớm"}, {"year": "2022", "chapter": "3. Bùng nổ 63 tỉnh thành", "stores": 1000, "vaccine_centers": 0, "revenue_bn": 9596, "short_rev": "9.596 tỷ (×2,4)", "revenue_note": "9.596 tỷ (gấp 2,4 lần năm 2021)", "frt_share_pct": 31.8, "avg_rev_store_bn": 1.05, "lc_profit_note": "Lãi ~52 tỷ (tăng 10 lần)", "frt_pbt_bn": null, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Cán mốc 1.000 shop, phủ đủ 63/63 tỉnh thành (tháng 12/2022)"}, {"year": "2023", "chapter": "3. Vượt FPT Shop", "stores": 1497, "vaccine_centers": 10, "revenue_bn": 15888, "short_rev": "15.888 tỷ (+66%)", "revenue_note": "15.888 tỷ (tăng +66%)", "frt_share_pct": 50.0, "avg_rev_store_bn": 1.1, "lc_profit_note": "Có lãi ròng mỏng tại chuỗi", "frt_pbt_bn": -294, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Chính thức vượt FPT Shop, đóng góp 50% tổng doanh thu FPT Retail"}, {"year": "2024", "chapter": "4. Hệ sinh thái y tế", "stores": 1943, "vaccine_centers": 126, "revenue_bn": 25320, "short_rev": "25.320 tỷ (+59%)", "revenue_note": "25.320 tỷ (tăng +59%)", "frt_share_pct": 63.0, "avg_rev_store_bn": 1.2, "lc_profit_note": "Trụ cột kéo tập đoàn có lãi", "frt_pbt_bn": 527, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Mở 126 trung tâm tiêm chủng, kết nối VNeID (12/2024); FRT hồi phục lãi 527 tỷ"}, {"year": "2025", "chapter": "4. Kỷ lục doanh thu", "stores": 2417, "vaccine_centers": 223, "revenue_bn": 34501, "short_rev": "34.501 tỷ (+36%)", "revenue_note": "34.501 tỷ (tăng +36%)", "frt_share_pct": 68.0, "avg_rev_store_bn": 1.2, "lc_profit_note": "Biên lãi ròng ~2,0%–2,9%", "frt_pbt_bn": 1219, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "2.640 điểm bán, 33 triệu khách hàng, tiền đặt trước vaccine đạt 466,8 tỷ"}, {"year": "9T/2026", "chapter": "5. Tối ưu & Y tế số", "stores": 2741, "vaccine_centers": 244, "revenue_bn": 33408, "period_months": 9, "revenue_annualized_bn": 44544, "short_rev": "33.408 tỷ (+35%)", "revenue_note": "33.408 tỷ (9 tháng +35% | Quy đổi cả năm ~44.544 tỷ)", "frt_share_pct": 69.0, "avg_rev_store_bn": 1.3, "lc_profit_note": "Lãi trước thuế FPT Retail 9 tháng: 1.724 tỷ", "frt_pbt_bn": 1724, "data_tier": "🟢 Công bố Báo cáo tài chính 9T/2026 FRT", "milestone": "Bình quân 1,30 tỷ/shop/tháng; tiền đặt trước vaccine 716,57 tỷ (30/09/2026); tổng 2.985 điểm bán (thực tế T11/2026 chạm mốc ~3.000 shop)"}], "quarterly_provenance_note": "Chuỗi 11 quý (Q1/2024–Q3/2026) khóa theo BCTC hợp nhất FRT. Q1 lấy trực tiếp từ BCTC Q1; Q2 = Lũy kế 6T − Q1; Q3 = Lũy kế 9T − Lũy kế 6T; Q4 = Cả năm 12T − Lũy kế 9T. Tổng cộng từng năm đối soát khớp 100% đến từng tỷ đồng (2024: 25.320 tỷ; 2025: 34.501 tỷ; 9T/2026: 33.408 tỷ).", "longchau_quarterly": [{"quarter": "Q1/2024", "year": 2024, "stores": 1587, "vaccine_centers": 51, "revenue_bn": 5534, "frt_total_rev_bn": 9042, "frt_share_pct": 61.2, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 89, "derivation": "BCTC Q1/2024 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2024 FRT"}, {"quarter": "Q2/2024", "year": 2024, "stores": 1706, "vaccine_centers": 87, "revenue_bn": 5987, "frt_total_rev_bn": 9239, "frt_share_pct": 64.8, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 72, "derivation": "Lũy kế 6T/2024 (11.521) − Q1 (5.534)", "data_tier": "🟢 Công bố BCTC 6T/2024 FRT"}, {"quarter": "Q3/2024", "year": 2024, "stores": 1849, "vaccine_centers": 115, "revenue_bn": 6485, "frt_total_rev_bn": 10376, "frt_share_pct": 62.5, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 197, "derivation": "Lũy kế 9T/2024 (18.006) − 6T (11.521)", "data_tier": "🟢 Công bố BCTC 9T/2024 FRT"}, {"quarter": "Q4/2024", "year": 2024, "stores": 1943, "vaccine_centers": 126, "revenue_bn": 7314, "frt_total_rev_bn": 11447, "frt_share_pct": 63.9, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 169, "derivation": "Cả năm 2024 (25.320) − 9T (18.006)", "data_tier": "🟢 Công bố BCTC 2024 FRT"}, {"quarter": "Q1/2025", "year": 2025, "stores": 2022, "vaccine_centers": 144, "revenue_bn": 8054, "frt_total_rev_bn": 11670, "frt_share_pct": 69.0, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 273, "derivation": "BCTC Q1/2025 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2025 FRT"}, {"quarter": "Q2/2025", "year": 2025, "stores": 2191, "vaccine_centers": 178, "revenue_bn": 8024, "frt_total_rev_bn": 11390, "frt_share_pct": 70.4, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 206, "derivation": "Lũy kế 6T/2025 (16.078) − Q1 (8.054)", "data_tier": "🟢 Công bố BCTC 6T/2025 FRT"}, {"quarter": "Q3/2025", "year": 2025, "stores": 2317, "vaccine_centers": 203, "revenue_bn": 8726, "frt_total_rev_bn": 13110, "frt_share_pct": 66.6, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 325, "derivation": "Lũy kế 9T/2025 (24.804) − 6T (16.078)", "data_tier": "🟢 Công bố BCTC 9T/2025 FRT"}, {"quarter": "Q4/2025", "year": 2025, "stores": 2417, "vaccine_centers": 223, "revenue_bn": 9697, "frt_total_rev_bn": 14913, "frt_share_pct": 65.0, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 415, "derivation": "Cả năm 2025 (34.501) − 9T (24.804)", "data_tier": "🟢 Công bố BCTC 2025 FRT"}, {"quarter": "Q1/2026", "year": 2026, "stores": 2517, "vaccine_centers": 228, "revenue_bn": 10343, "frt_total_rev_bn": 15117, "frt_share_pct": 68.4, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 472, "derivation": "BCTC Q1/2026 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2026 FRT"}, {"quarter": "Q2/2026", "year": 2026, "stores": 2639, "vaccine_centers": 236, "revenue_bn": 11105, "frt_total_rev_bn": 15626, "frt_share_pct": 71.1, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 566, "derivation": "Lũy kế 6T/2026 (21.448) − Q1 (10.343)", "data_tier": "🟢 Công bố BCTC 6T/2026 FRT"}, {"quarter": "Q3/2026", "year": 2026, "stores": 2741, "vaccine_centers": 244, "revenue_bn": 11960, "frt_total_rev_bn": 17530, "frt_share_pct": 68.2, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 686, "derivation": "Lũy kế 9T/2026 (33.408) − 6T (21.448)", "data_tier": "🟢 Công bố BCTC 9T/2026 FRT"}], "top3_store_trajectories": {"years": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "provenance_note": "Lưu ý nguồn: Các mốc kiểm chứng từ báo cáo tài chính/thông cáo gồm Long Châu (2019–Q3/2026 chốt 2.741 shop, thực tế T11/2026 chạm ~3.000 shop), Pharmacity (1.118 đỉnh 2022 → 898 cuối 2024 → 1.049 cuối 2025 → ~1.118 năm 2026) và An Khang (527 đỉnh 2023 → 326 cuối 2024 → ~350–380 năm 2025–2026); các năm đệm 2019–2021 và 2023 của Pharmacity là ước lượng nối chuỗi để thấy rõ xu hướng.", "series": [{"name": "FPT Long Châu", "color": "#1967d2", "counts": [32, 200, 400, 1000, 1497, 1943, 2417, 2741], "strategy_tag": "Mở rộng 1 chiều • Phủ 63 tỉnh + Trung tâm Tiêm chủng"}, {"name": "Pharmacity", "color": "#0f766e", "counts": [250, 500, 750, 1118, 1050, 898, 1049, 1118], "strategy_tag": "Đỉnh 1.118 → Cắt gọn 898 (2024) → Phục hồi ~1.118 & Có lãi từ Quý 4/2025"}, {"name": "An Khang (MWG)", "color": "#b91c1c", "counts": [20, 67, 178, 500, 527, 326, 350, 380], "strategy_tag": "Đỉnh 527 → Đóng hơn 200 shop về 326 (2024) để giữ ngưỡng hòa vốn 550 triệu/tháng"}]}, "competitor_comparison": [{"group": "scale", "metric": "Số lượng shop nhà thuốc (2024 → 2026)", "longchau": "1.943 → 2.417 → 2.741 shop (Quý 3/2026; T11/2026: ~3.000 shop)", "pharmacity": "898 → 1.049 → 1.067–1.118 shop (2026)", "ankhang": "326 → ~350–380 shop (từ đỉnh 527 năm 2023)", "source_tag": "Báo cáo tài chính & Thông cáo"}, {"group": "scale", "metric": "Mảng mở rộng & Pháp nhân", "longchau": "244 trung tâm tiêm chủng vaccine (Quý 3/2026)", "pharmacity": "Tập trung nhà thuốc & hàng chăm sóc sức khỏe (Opella)", "ankhang": "Tách riêng pháp nhân Đầu tư Thiện Tâm (vốn 2.200 tỷ)", "source_tag": "Công bố chính thức"}, {"group": "finance", "metric": "Doanh thu chuỗi gần nhất", "longchau": "34.501 tỷ (2025) | 33.408 tỷ (9 tháng 2026, +35%)", "pharmacity": "Chưa công bố: N/A (Công ty tư nhân) • 9 tháng 2025 tăng +32%", "ankhang": "Chưa đóng góp lớn sau khi đóng 40% số shop", "source_tag": "FRT niêm yết / Công ty tư nhân"}, {"group": "finance", "metric": "Doanh thu bình quân / shop / tháng", "longchau": "1,20 tỷ (2024–2025) → 1,30 tỷ/tháng (9 tháng 2026)", "pharmacity": "~450 triệu (2023–2024) → Vượt hòa vốn từ Quý 4/2025", "ankhang": "450–500 triệu (2024) → 540–550 triệu/tháng (sát hòa vốn)", "source_tag": "Báo cáo FRT / Thế Giới Di Động"}, {"group": "finance", "metric": "Biên lãi gộp & Tình hình Lãi/Lỗ", "longchau": "Biên lãi gộp ~22–24%; biên ròng ~2,0–2,9%; có lãi từ 2021", "pharmacity": "Biên lãi gộp ~28,5% sau tái cấu trúc; có lãi từ Quý 4/2025", "ankhang": "Ngưỡng hòa vốn > 550 triệu/tháng; lỗ lũy kế > 1.115 tỷ (2025)", "source_tag": "Báo cáo tài chính / CEO"}, {"group": "strategy", "metric": "Danh mục sản phẩm & Cơ cấu hàng", "longchau": "> 20.000 mã sản phẩm; dẫn đầu thuốc kê đơn bệnh viện", "pharmacity": "Giảm giá > 1.000 mã; chuyển từ hàng tiêu dùng nhanh sang thuốc & thực phẩm chức năng", "ankhang": "55% Thuốc / 45% Thực phẩm chức năng & thiết bị y tế", "source_tag": "Công bố doanh nghiệp"}, {"group": "strategy", "metric": "Tệp khách hàng & Số hóa", "longchau": "33 triệu khách; tiên phong liên kết Sổ sức khỏe điện tử VNeID", "pharmacity": "~13 triệu thành viên tích điểm; dùng AI đọc đơn thuốc", "ankhang": "Tối ưu vận hành nội bộ trong hệ sinh thái Thế Giới Di Động", "source_tag": "Công bố doanh nghiệp"}, {"group": "strategy", "metric": "Dòng tiền & Nguồn vốn chiến lược", "longchau": "716,57 tỷ tiền khách đặt trước vaccine (0% lãi vay, 30/09/2026); quỹ Creador", "pharmacity": "Gọi vốn 50–80 triệu USD từ LeapFrog (2026), SK, Mekong", "ankhang": "Được Tập đoàn Thế Giới Di Động rót vốn 2.200 tỷ", "source_tag": "Báo cáo tài chính / Tin đầu tư"}], "unit_economics_capex": {"store_area_m2": "30 – 60 m² (Tối ưu 40 – 50 m²; chuẩn tối thiểu nhà thuốc 15 m²)", "pharmacists_per_store": "3 – 5 Dược sĩ mỗi shop (1 Dược sĩ Đại học đứng tên chuyên môn)", "capex_total_range": "400 triệu – dưới 1 tỷ VNĐ mỗi shop mở mới", "dio_days_benchmark": "45 – 75 ngày quay vòng tồn kho (hàng tại shop 300 – 600 triệu VNĐ)", "payback_store_level": "Khoảng 6 tháng (vị trí tốt chuẩn Long Châu) đến 12–18 tháng", "capex_breakdown": [{"item": "Tồn kho thuốc & thực phẩm chức năng ban đầu", "min_m": 250, "max_m": 500, "share_pct": 56}, {"item": "Sửa mặt bằng, quầy kệ, tủ lạnh bảo quản, phần mềm", "min_m": 100, "max_m": 200, "share_pct": 23}, {"item": "Đặt cọc & trả trước tiền thuê nhà (3–6 tháng)", "min_m": 30, "max_m": 120, "share_pct": 14}, {"item": "Giấy phép kinh doanh, thẩm định chuẩn nhà thuốc & khác", "min_m": 20, "max_m": 80, "share_pct": 7}], "vaccine_cashflow_engine": [{"period": "Cuối 2025", "centers": 223, "deferred_bn": 466.8, "note": "Doanh thu nhận trước ngắn hạn đạt 466,80 tỷ VNĐ (BCTC 31/12/2025)"}, {"period": "Quý 2/2026", "centers": 236, "deferred_bn": 592.98, "note": "Tăng lên 592,98 tỷ VNĐ (BCTC 30/06/2026) — +27% sau 6 tháng"}, {"period": "Quý 3/2026", "centers": 244, "deferred_bn": 716.57, "note": "Đạt 716,57 tỷ VNĐ (BCTC 30/09/2026) — vốn lưu động 0% lãi vay"}], "vaccine_provenance_note": "Lưu ý: Cuối 2024 Long Châu có 126 trung tâm tiêm chủng nhưng FRT chưa tách thuyết minh riêng khoản tiền đặt trước vaccine; biểu đồ hiển thị 3 mốc có số liệu báo cáo tài chính công bố (466,80 → 592,98 → 716,57 tỷ, tăng +54% sau 9 tháng)."}, "market_sizing": {"vietnam_pharma_market_usd_bn": [{"year": "2024", "value_usd_bn": 7.7, "note": "7,4 – 8,0 tỷ USD (Kênh bán lẻ thuốc không kê đơn ~8,9 tỷ theo IMARC)"}, {"year": "2025", "value_usd_bn": 8.8, "note": "8,5 – 9,0 tỷ USD (Tăng trưởng 10% – 15%/năm)"}, {"year": "2026 (Dự báo)", "value_usd_bn": 10.2, "note": "Dự báo 10 – 16,1 tỷ USD (BMI/Fitch tính gộp bệnh viện + bán lẻ)"}], "channel_share": [{"label": "Nhà thuốc truyền thống (~55.200 điểm / khung 50–62k)", "pct": 92.0, "color": "#94a3b8"}, {"label": "FPT Long Châu (2.741 shop BCTC Q3/2026)", "pct": 4.6, "color": "#1967d2"}, {"label": "Pharmacity (~1.118 shop)", "pct": 1.9, "color": "#0f766e"}, {"label": "An Khang (~380) & Chuỗi khác (~561 shop)", "pct": 1.5, "color": "#b45309"}], "channel_share_note": "Tách rõ 2 cách tính: Theo số lượng điểm bán (~60.000 nhà thuốc cả nước), chuỗi hiện đại chiếm ~8,0% (riêng Long Châu 4,6% tính theo BCTC Q3/2026; thực tế T11/2026 đạt ~3.000 shop). Theo thị phần doanh thu bán lẻ, do doanh thu mỗi shop chuỗi cao gấp 2–3 lần nhà thuốc lẻ, kênh chuỗi chiếm ~11%–16% (dư địa hợp nhất > 80%).", "challenger_note": "Trung Sơn Pharma (ĐBSCL & TP.HCM): 140–200 shop → Mục tiêu 460 shop (2026) sau khi tập đoàn Dongwha (Hàn Quốc) mua 51% với giá 30 triệu USD.", "consolidation_drivers": ["1. Chuẩn hóa Y tế số & VNeID: Định danh người mua thuốc kê đơn, liên kết Sổ sức khỏe điện tử giữ chân bệnh nhân mãn tính.", "2. Dư địa rất lớn (> 80% thị trường còn thuộc nhà thuốc lẻ): Chuỗi hiện đại mới chiếm ~8,0% số điểm bán (~11%–16% doanh thu bán lẻ); chuỗi lớn có lợi thế đàm phán giá nhập từ hãng dược.", "3. Nâng biên lợi nhuận nhờ Thực phẩm chức năng & Vaccine: Tăng biên lãi gộp từ vùng 22–24% (Long Châu) tiến gần 28,5% (Pharmacity) kết hợp nguồn tiền khách trả trước vaccine."]}, "tab_decisions": {"tab1": "Long Châu mất 4 năm đầu để chạm điểm hòa vốn (mốc 400 shop năm 2021), rồi mới tăng tốc phủ toàn quốc lên 2.741 shop BCTC Q3/2026 (thực tế T11/2026 chạm ~3.000 shop). → Quyết định rút ra: Chỉ nên nhân rộng hàng loạt sau khi shop mẫu chứng minh hòa vốn ổn định, không mở ồ ạt bằng mọi giá.", "tab2": "Mở nhanh nhưng thiếu thuốc kê đơn dễ sập bẫy chi phí mặt bằng (An Khang phải đóng hơn 200 shop, Pharmacity từng lỗ nặng trước khi nâng biên lãi gộp lên ~28,5%). → Quyết định rút ra: Phải soi doanh thu từng shop và biên lãi gộp trước khi nhìn tổng số cửa hàng.", "tab3": "Vốn mở mới 1 shop chỉ khoảng 400 triệu – dưới 1 tỷ (hơn nửa nằm ở tồn kho thuốc), còn 244 trung tâm tiêm chủng hút về 716,57 tỷ tiền khách trả trước không tốn lãi vay (30/09/2026). → Quyết định rút ra: Ghép dịch vụ thu tiền trước (tiêm chủng, chăm sóc bệnh mãn tính) giúp giảm mạnh áp lực vay ngân hàng khi mở rộng.", "tab4": "Hơn 92% số điểm bán (~55.200 điểm) vẫn là nhà thuốc truyền thống; chuỗi hiện đại mới chiếm ~8,0% số điểm bán nhưng đã nắm 11%–16% doanh thu bán lẻ. → Quyết định rút ra: Cuộc đua 2026–2030 là giành thị phần từ nhà thuốc lẻ bằng giá nhập tốt, sổ sức khỏe số VNeID và hàng thực phẩm chức năng lãi cao.", "tab5": "Định phí mặt bằng + lương 3–5 Dược sĩ (~115 triệu/shop/tháng) là khoản phải trả đều dù shop bán chạy hay bán chậm. → Quyết định rút ra: Kéo 4 thanh trượt bên trái để kiểm tra ngưỡng doanh thu và biên lãi gộp an toàn trước khi duyệt ngân sách mở thêm shop."}, "glossary": [{"term": "Báo cáo tài chính (BCTC)", "plain": "Tài liệu doanh nghiệp niêm yết công bố định kỳ về doanh thu, lợi nhuận, tài sản và dòng tiền."}, {"term": "Biên lợi nhuận gộp (%)", "plain": "Phần trăm tiền lời còn lại sau khi lấy doanh thu trừ đi giá vốn nhập thuốc và hàng hóa."}, {"term": "Biên lợi nhuận ròng (%)", "plain": "Phần trăm tiền lãi thực sự mang về sau khi đã trừ hết giá vốn, tiền thuê nhà, lương nhân viên và thuế."}, {"term": "Vốn mở mới 1 shop (CAPEX)", "plain": "Toàn bộ tiền bỏ ra ban đầu để mở 1 shop nhà thuốc: nhập tồn kho đầu kỳ, sửa chữa quầy kệ, đặt cọc thuê nhà, giấy phép."}, {"term": "Chi phí vận hành (Định phí + Biến phí)", "plain": "Gồm Định phí cố định mỗi tháng (tiền nhà, lương Dược sĩ, điện lạnh) và Biến phí tăng giảm theo doanh số (giao hàng, kho tổng, trụ sở)."}, {"term": "Số ngày quay vòng tồn kho (DIO)", "plain": "Số ngày trung bình tính từ lúc nhập thuốc vào kho cho đến khi bán hết thu tiền về."}, {"term": "Chuẩn nhà thuốc (GPP / GSP)", "plain": "Bộ tiêu chuẩn bắt buộc của Bộ Y tế về bảo quản và bán thuốc đạt chất lượng, phải có Dược sĩ Đại học đứng tên."}, {"term": "Quy đổi cả năm (12 tháng)", "plain": "Lấy số liệu thực tế 9 tháng đầu năm nhân cho 12 rồi chia 9 để ước lượng nhịp độ cả năm khi so sánh với các năm tròn."}, {"term": "GMROI (Lãi gộp trên vốn tồn kho)", "plain": "Cho biết mỗi 1 đồng tiền vốn chôn trong hàng tồn kho tạo ra bao nhiêu đồng lợi nhuận gộp mỗi năm; chuẩn chuỗi bán lẻ khỏe thường đạt từ 2,0 lần trở lên."}, {"term": "Chi phí giữ tồn kho (13%/năm)", "plain": "Tổng chi phí ẩn phải trả chỉ vì giữ hàng nằm trong kho (gồm 10% chi phí vốn tài chính, 2% kho bãi điện lạnh, 0,5% giảm giá thất thoát và 0,5% vận chuyển bốc xếp)."}], "deep_insights": [{"id": "ins_frt_lifeline", "tab": "tab1", "title": "1. Phao cứu sinh lợi nhuận toàn FPT Retail (2023 → 9T/2026)", "body": "Năm 2023 khi FShop gặp chu kỳ giảm kéo cả FPT Retail lỗ trước thuế -294 tỷ, Long Châu vẫn tăng doanh thu +66% (15.888 tỷ, chiếm 50% FRT), rồi kéo FRT đảo chiều lãi 527 tỷ (2024) → 1.219 tỷ (2025) → 1.724 tỷ chỉ trong 9 tháng 2026."}, {"id": "ins_scale_vs_sssg", "tab": "tab1", "title": "2. Mở thêm 798 shop mà doanh thu bình quân vẫn tăng (kèm lưu ý shop cũ)", "body": "Từ cuối 2024 đến Quý 3/2026, Long Châu mở thêm 798 shop (+41%) nhưng doanh thu bình quân toàn chuỗi vẫn tăng từ 1,20 lên 1,30 tỷ/shop/tháng. Lưu ý phản biện: số công khai chưa tách tăng trưởng riêng của nhóm shop cũ mở trên 12 tháng (SSSG), nên các quý tới cần tiếp tục giám sát rủi ro các shop gần nhau chia bớt khách ở đô thị lớn."}, {"id": "ins_margin_tradeoff", "tab": "tab2", "title": "3. Khoảng cách ~5% biên lãi gộp với Pharmacity & điểm đánh đổi cần lưu ý", "body": "Pharmacity đạt biên lãi gộp ~28,5% nhờ tỷ trọng thực phẩm chức năng cao hơn mức ~22–24% của Long Châu. Trên quy mô doanh thu quy đổi ~44.544 tỷ/năm, mỗi +2% biên lãi gộp tạo dư địa lãi gộp tối đa khoảng +890 tỷ/năm trước khi trừ chi phí tư vấn & bán hàng bổ sung, với điều kiện không làm giảm sức hút giá thuốc kê đơn (động cơ kéo 1,30 tỷ/shop)."}, {"id": "ins_vaccine_float", "tab": "tab3", "title": "4. 716,57 tỷ tiền đặt trước Vaccine: Đệm vốn lưu động không tốn lãi vay", "body": "Về kế toán, 716,57 tỷ tại ngày 30/09/2026 (tăng từ 466,8 tỷ cuối 2025 và 592,98 tỷ cuối Q2/2026) là doanh thu nhận trước ngắn hạn (nợ phải trả bằng dịch vụ tiêm chủng cho các mũi kế tiếp, không phải lợi nhuận hay vốn chủ). Tuy nhiên quy mô đệm dòng tiền 0% lãi vay này tương đương suất đầu tư mở mới khoảng ~1.020 shop (bình quân ~700 triệu/shop), giúp giảm mạnh áp lực vay ngắn hạn ngân hàng."}, {"id": "ins_inventory_cash_paradox", "tab": "tab3", "title": "5. Nghịch lý FRT 9T/2026: Lãi 1.724 tỷ nhưng dòng tiền kinh doanh âm 1.356 tỷ vì tồn kho", "body": "BCTC hợp nhất FRT Q3/2026 ghi nhận tồn kho vọt lên 15.577 tỷ (+3.650 tỷ so với đầu năm) để nạp hàng mở mới hàng trăm shop và mùa cao điểm, khiến dòng tiền kinh doanh 9 tháng âm -1.356 tỷ dù lãi cao. Tính theo chuẩn chi phí giữ tồn 13%/năm, khối tồn kho này tốn khoảng 2.025 tỷ/năm; chỉ cần rút ngắn 10 ngày tồn kho toàn hệ thống sẽ giải phóng khoảng 1.559 tỷ tiền mặt và tiết kiệm thêm khoảng 203 tỷ/năm."}], "inventory_cashflow_frt": {"scope_note": "Phạm vi hợp nhất toàn FPT Retail (gồm Long Châu + FShop + kho tổng) theo BCTC Q3/2026 vì FRT không tách riêng tồn kho từng chuỗi.", "inventory_q3_2026_bn": 15577, "inventory_provision_q3_2026_bn": 123.36, "inventory_ytd_increase_bn": 3650, "revenue_q3_2026_bn": 17530, "cogs_q3_2026_bn": 14031, "gross_profit_q3_2026_bn": 3499, "payables_q3_2026_bn": 6428, "cfo_9m_2026_bn": -1356, "pbt_9m_2026_bn": 1724, "short_debt_q3_2026_bn": 14229, "dso_est_days": 3, "carrying_cost_pct": 13.0, "carrying_cost_breakdown": [{"item": "Tài chính (vốn nằm trong hàng / lãi vay)", "pct": 10.0, "color": "#0f3d8a"}, {"item": "Kho bãi (mặt bằng, điện lạnh GSP, nhân sự trông kho)", "pct": 2.0, "color": "#1e73be"}, {"item": "Giảm giá, thất thoát, hàng cận hạn / lỗi mốt", "pct": 0.5, "color": "#d97706"}, {"item": "Vận chuyển, bốc xếp điều chuyển nội bộ", "pct": 0.5, "color": "#0f766e"}], "retail_3co_benchmark_note": "Ví dụ chuẩn bán lẻ (Nguyễn Duy Linh — cùng doanh số 100 tỷ, giá vốn 80 tỷ): Công ty A tồn 18 tỷ (81 ngày, phí 2,34 tỷ) vs Công ty C tồn 22 tỷ (99 ngày, phí 2,86 tỷ) → chênh 520 triệu/năm (0,52% doanh số) mà khách không thấy thêm giá trị.", "quick_formula_note": "Kiểm nhanh mỗi tháng: Số ngày tồn = (Tồn kho cuối tháng ÷ Giá vốn tháng) × 30. Quản trị tồn kho trả lời đúng 2 câu: Khi nào đặt (ROP) và Đặt bao nhiêu (OTB / FEFO).", "inventory_governance": {"accountability_law": {"headline": "Tất cả cửa hàng bán xấu = Lỗi Ngành hàng; Một cửa hàng bán xấu = Lỗi Vận hành", "detail": "Ngành hàng là bộ phận chọn mã, mua hàng, chia hàng. Nếu toàn chuỗi cùng bán kém mà gọi từng cửa hàng trưởng lên họp là gọi nhầm người; chỉ khi 1 shop bán kém giữa mặt bằng chung ổn định mới là lỗi thực thi tại điểm bán."}, "traffic_light_rule": {"green": "Xanh: Tồn nằm giữa Sàn (Min) và Trần (Max) — kệ đủ hàng, không đọng vốn.", "yellow": "Vàng: Tồn sắp chạm Sàn hoặc sắp chạm Trần — cảnh báo sớm để điều chỉnh đặt/chuyển hàng.", "red": "Đỏ: Dưới Sàn (nguy cơ đứt hàng, trống kệ) hoặc Vượt Trần (chôn vốn, cận hạn/xả giảm giá). Không thiết lập Sàn và Trần thì đèn cảnh báo vô nghĩa.", "floor_def": "Sàn (Min): Mức tồn thấp nhất để kệ không bị trống trong thời gian chờ giao hàng (Sức bán/ngày × Thời gian giao).", "ceiling_def": "Trần (Max): Mức tồn cao nhất được phép giữ, phải khớp sức chứa kệ (Planogram) để tránh hàng kẹt kho sau và cận hạn FEFO.", "phantom_inventory_note": "Cảnh giác Bẫy tồn ảo (Phantom Inventory): Tồn trên phần mềm (System In-Stock) khác Đủ hàng trên kệ (OSA) khi hàng kẹt kho sau, thất thoát hoặc đặt sai vị trí."}, "five_kpis": [{"id": "dio", "name": "1. Số ngày tồn (DIO)", "formula": "Tồn kho ÷ Sức bán 1 ngày", "owner": "Ngành hàng", "benchmark": "Kệ 1 shop: 45–75 ngày; Hợp nhất FRT Q3/2026: ~100 ngày", "action": "Đèn đỏ vượt Trần → siết mua vào, đẩy xả mã chậm quay"}, {"id": "turnover", "name": "2. Vòng quay tồn kho", "formula": "Giá vốn hàng bán ÷ Tồn bình quân", "owner": "Ngành hàng", "benchmark": "Khỏe: 5–8 vòng/năm (chuỗi dược chuẩn); GMROI ≥ 2,0 lần", "action": "Vòng quay giảm nhiều tuần liên tiếp → rà soát cơ cấu mã chậm"}, {"id": "osa", "name": "3. Đủ hàng trên kệ (OSA)", "formula": "Số ô có hàng ÷ Số ô trong danh sách mã", "owner": "Cửa hàng", "benchmark": "Chuẩn quốc tế: Mã chủ lực ≥ 98%, đuôi dài 85%–90% (TB ngành 91%–93%)", "action": "Soi lệch tồn ảo kho sau – kệ bán; bổ sung kệ trong ngày"}, {"id": "core_oos", "name": "4. Hết hàng mã chủ lực (Core OOS)", "formula": "Tỷ lệ mã bán chạy nhất (nhóm A) bị đứt hàng", "owner": "Ngành hàng & Kho", "benchmark": "Chuẩn quốc tế: OOS ≤ 2%; quy tắc tìm nguyên nhân gốc trong 24 giờ", "action": "Cấm đứt mã trụ cột (Top 20% doanh số); ưu tiên chia hàng và tồn an toàn"}, {"id": "carrying_cost", "name": "5. Chi phí giữ tồn kho", "formula": "13% × Giá trị tồn kho mỗi năm", "owner": "Ban giám đốc", "benchmark": "Tài chính 10% + Kho bãi 2% + Hao hụt 0,5% + Vận chuyển 0,5% (~2.025 tỷ/năm trên 15.577 tỷ FRT)", "action": "Khóa trần ngân sách tồn kho toàn chuỗi & gắn thưởng theo vòng quay tiền mặt"}], "six_weekly_questions": [{"no": 1, "question": "Bán bao nhiêu so với chỉ tiêu?", "focus": "Xác định độ lệch doanh số theo ngành hàng trước khi soi từng cửa hàng."}, {"no": 2, "question": "Lãi gộp so với kế hoạch?", "focus": "Kiểm soát bán bằng giảm giá hay bán đúng cơ cấu hàng có biên lợi nhuận."}, {"no": 3, "question": "Tồn bao nhiêu, quy ra bao nhiêu ngày bán?", "focus": "Đối chiếu số ngày tồn thực tế với ngưỡng Sàn – Trần của từng nhóm hàng."}, {"no": 4, "question": "Mua vào bao nhiêu, có tăng nhanh hơn bán không?", "focus": "Cảnh báo đỏ: Mua tăng nhanh hơn bán nhiều tuần liền sẽ làm kho phình to (như tồn FRT Q3/2026 tăng +3.650 tỷ làm CFO âm -1.356 tỷ) và buộc phải xả giảm giá cuối vụ.", "highlight": true}, {"no": 5, "question": "Tuần này mua gì, vì sao?", "focus": "Mọi đơn nhập mới phải chứng minh bằng sức bán, tồn an toàn và kế hoạch mở rộng."}, {"no": 6, "question": "Mã nào dọn?", "focus": "Quyết định dứt khoát mã tồn lâu/cận hạn để thu hồi tiền mặt và giải phóng ô kệ."}], "six_chain_links": [{"step": 1, "title": "Quy hoạch hàng hóa", "detail": "Chốt bao nhiêu mã (SKU), phân bổ danh mục vào từng nhóm cửa hàng."}, {"step": 2, "title": "Định mức trưng bày", "detail": "Mỗi mã đặt mấy chiếc để kệ đủ bộ (Planogram) và không dồn ứ kho sau."}, {"step": 3, "title": "Tồn để bán (Sàn)", "detail": "Khóa ngưỡng tồn tối thiểu (Min) để kệ không trống trong thời gian chờ hàng về."}, {"step": 4, "title": "Tồn tổng (Trần)", "detail": "Khóa ngưỡng tồn tối đa (Max) được phép giữ nhằm chặn chôn vốn và cận hạn."}, {"step": 5, "title": "Đặt, chia, chuyển hàng", "detail": "Vận hành nhịp mua hàng (OTB/ROP), chia hàng từ kho tổng và luân chuyển nội bộ."}, {"step": 6, "title": "Chỉ số & Đèn cảnh báo", "detail": "Đứng cuối cùng: phải quy hoạch xong mắt xích 1–5 mới biết sửa từ đâu khi đèn bật đỏ."}], "sources_note": "Tổng hợp khung vận hành thực chiến Nâng Tầm Bán Lẻ (Nguyễn Duy Linh) kết hợp chuẩn bán lẻ quốc tế về OSA (≥ 98% mã chủ lực), Core SKU OOS (≤ 2%, xử lý trong 24h), Bẫy tồn ảo (Phantom Inventory) và đối chiếu BCTC hợp nhất FRT Q3/2026."}}, "simulator_defaults": {"stores": 2741, "rev_per_store_bn": 1.3, "gross_margin_pct": 23.5, "vaccine_centers": 244, "fixed_opex_per_store_m": 115, "variable_opex_pct": 11.5, "breakeven_floor_m": 550, "deferred_per_center_bn": 2.937, "safety_matrix_config": {"margins": [21.0, 23.5, 26.0], "revs_m": [550, 900, 1100, 1300]}, "presets": [{"id": "lc_2026", "label": "Mức chốt BCTC Q3/2026 (2.741 shop • 1,30 tỷ/tháng)", "stores": 2741, "rev_per_store_bn": 1.3, "gross_margin_pct": 23.5, "vaccine_centers": 244}, {"id": "lc_2027_scale", "label": "Kịch bản mốc 3.000 shop cuối 2026 (Biên gộp 25,5%)", "stores": 3000, "rev_per_store_bn": 1.3, "gross_margin_pct": 25.5, "vaccine_centers": 280}, {"id": "ankhang_floor", "label": "Thử áp lực ngưỡng hòa vốn An Khang (350 shop • 550 triệu/tháng)", "stores": 350, "rev_per_store_bn": 0.55, "gross_margin_pct": 21.0, "vaccine_centers": 0}, {"id": "retail_300_opt", "label": "Mô hình chuỗi 300 shop tối ưu (900 triệu/tháng • Biên gộp 27%)", "stores": 300, "rev_per_store_bn": 0.9, "gross_margin_pct": 27.0, "vaccine_centers": 20}]}};
+let CASE_DATA = {"metadata": {"entity_name": "FPT Long Châu (2017–Q3/2026)", "branch_name": "Case Study Chiến Lược 9 Năm (2017 – Q3/2026)", "report_period": "2017 – Q3/2026", "industry_domain": "Bán lẻ Dược phẩm & Tiêm chủng Vaccine", "currency": "VNĐ (Tỷ / Triệu)", "data_source_file": "00_DATA_SOURCES_AND_PROVENANCE.md (Báo cáo tài chính FRT, Thế Giới Di Động, Pharmacity)", "generated_at": "2026-11-25 11:35:00", "data_governance": "🟢 Số liệu công bố chính thức • 🟡 Số ước lượng / quy đổi • Bước 5 là bảng tính thử"}, "ui_config": {"domain_title": "Báo cáo Chiến lược Dược", "theme_title": "Cuộc đua chuỗi nhà thuốc Việt Nam", "default_template": "mda_softblue"}, "headline_kpis": [{"id": "stores_q3_2026", "label": "SHOP NHÀ THUỐC (Q3/2026)", "value": "2.741", "sub": "Chốt sổ Quý 3 (+244 điểm tiêm = 2.985) • Tháng 11/2026 đạt ~3.000 shop", "cls": "c1"}, {"id": "vaccine_centers", "label": "TRUNG TÂM TIÊM CHỦNG", "value": "244", "sub": "Tăng nhanh: 126 (2024) → 223 (2025) → 244 (Quý 3/2026)", "cls": "c2"}, {"id": "rev_9m_2026", "label": "DOANH THU 9 THÁNG 2026", "value": "33.408 tỷ", "sub": "Tăng +35% cùng kỳ • Gánh 69% doanh thu toàn FPT Retail", "cls": "c3"}, {"id": "rev_per_store_2026", "label": "DOANH THU / SHOP / THÁNG", "value": "1,30 tỷ", "sub": "Gấp 2,36 lần mức hòa vốn của An Khang (550 triệu)", "cls": "c4"}, {"id": "deferred_rev_vaccine", "label": "TIỀN ĐẶT TRƯỚC VACCINE", "value": "716,6 tỷ", "sub": "Khách trả trước gói tiêm — dùng vốn không tốn lãi ngân hàng", "cls": "c5"}, {"id": "customers_scale", "label": "TỆP KHÁCH HÀNG", "value": "33 triệu", "sub": "Đã kết nối Sổ sức khỏe điện tử VNeID", "cls": "c6"}], "longchau_timeline": [{"year": "2017-18", "chapter": "1. Khởi đầu", "stores": 20, "vaccine_centers": 0, "revenue_bn": null, "revenue_note": "Chưa tách thuyết minh riêng", "frt_share_pct": null, "avg_rev_store_bn": null, "lc_profit_note": "Đầu tư hạ tầng ban đầu", "frt_pbt_bn": null, "data_tier": "🟡 Số shop công khai (chưa tách doanh thu)", "milestone": "FRT mua lại 4 shop nhà thuốc TP.HCM (2017), lập CTCP FPT Long Châu vốn 100 tỷ (2018)"}, {"year": "2019", "chapter": "1. Khởi đầu", "stores": 32, "vaccine_centers": 0, "revenue_bn": null, "revenue_note": "Chưa tách thuyết minh riêng", "frt_share_pct": null, "avg_rev_store_bn": null, "lc_profit_note": "Chưa có lãi", "frt_pbt_bn": null, "data_tier": "🟡 Số shop công khai (chưa tách doanh thu)", "milestone": "Mở rộng sang Đồng Nai và chính thức tiến ra Hà Nội (tháng 12/2019)"}, {"year": "2020", "chapter": "2. Tăng tốc phủ điểm bán", "stores": 200, "vaccine_centers": 0, "revenue_bn": 1150, "short_rev": "~1.150 tỷ (Ước)", "revenue_note": "~1.100–1.200 tỷ (Ước lượng)", "frt_share_pct": 8.0, "avg_rev_store_bn": 0.95, "lc_profit_note": "Đầu tư mở rộng", "frt_pbt_bn": null, "data_tier": "🟡 Ước lượng báo chí / Nhà đầu tư", "milestone": "Vượt mốc 200 shop tại khoảng 50 tỉnh thành giữa đại dịch"}, {"year": "2021", "chapter": "2. Hòa vốn lịch sử", "stores": 400, "vaccine_centers": 0, "revenue_bn": 3977, "short_rev": "~3.977 tỷ (Suy ngược)", "revenue_note": "~3.977 tỷ (Suy ngược từ mốc 2022)", "frt_share_pct": 17.7, "avg_rev_store_bn": 1.0, "lc_profit_note": "Bắt đầu có lãi nhẹ (~5 tỷ)", "frt_pbt_bn": null, "data_tier": "🟡 Suy ngược từ Báo cáo tài chính 2022", "milestone": "Đạt 400 shop tại 53 tỉnh; chuỗi hiện đại hiếm hoi có lãi sớm"}, {"year": "2022", "chapter": "3. Bùng nổ 63 tỉnh thành", "stores": 1000, "vaccine_centers": 0, "revenue_bn": 9596, "short_rev": "9.596 tỷ (×2,4)", "revenue_note": "9.596 tỷ (gấp 2,4 lần năm 2021)", "frt_share_pct": 31.8, "avg_rev_store_bn": 1.05, "lc_profit_note": "Lãi ~52 tỷ (tăng 10 lần)", "frt_pbt_bn": null, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Cán mốc 1.000 shop, phủ đủ 63/63 tỉnh thành (tháng 12/2022)"}, {"year": "2023", "chapter": "3. Vượt FPT Shop", "stores": 1497, "vaccine_centers": 10, "revenue_bn": 15888, "short_rev": "15.888 tỷ (+66%)", "revenue_note": "15.888 tỷ (tăng +66%)", "frt_share_pct": 50.0, "avg_rev_store_bn": 1.1, "lc_profit_note": "Có lãi ròng mỏng tại chuỗi", "frt_pbt_bn": -294, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Chính thức vượt FPT Shop, đóng góp 50% tổng doanh thu FPT Retail"}, {"year": "2024", "chapter": "4. Hệ sinh thái y tế", "stores": 1943, "vaccine_centers": 126, "revenue_bn": 25320, "short_rev": "25.320 tỷ (+59%)", "revenue_note": "25.320 tỷ (tăng +59%)", "frt_share_pct": 63.0, "avg_rev_store_bn": 1.2, "lc_profit_note": "Trụ cột kéo tập đoàn có lãi", "frt_pbt_bn": 527, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "Mở 126 trung tâm tiêm chủng, kết nối VNeID (12/2024); FRT hồi phục lãi 527 tỷ"}, {"year": "2025", "chapter": "4. Kỷ lục doanh thu", "stores": 2417, "vaccine_centers": 223, "revenue_bn": 34501, "short_rev": "34.501 tỷ (+36%)", "revenue_note": "34.501 tỷ (tăng +36%)", "frt_share_pct": 68.0, "avg_rev_store_bn": 1.2, "lc_profit_note": "Biên lãi ròng ~2,0%–2,9%", "frt_pbt_bn": 1219, "data_tier": "🟢 Công bố Báo cáo tài chính FRT", "milestone": "2.640 điểm bán, 33 triệu khách hàng, tiền đặt trước vaccine đạt 466,8 tỷ"}, {"year": "9T/2026", "chapter": "5. Tối ưu & Y tế số", "stores": 2741, "vaccine_centers": 244, "revenue_bn": 33408, "period_months": 9, "revenue_annualized_bn": 44544, "short_rev": "33.408 tỷ (+35%)", "revenue_note": "33.408 tỷ (9 tháng +35% | Quy đổi cả năm ~44.544 tỷ)", "frt_share_pct": 69.0, "avg_rev_store_bn": 1.3, "lc_profit_note": "Lãi trước thuế FPT Retail 9 tháng: 1.724 tỷ", "frt_pbt_bn": 1724, "data_tier": "🟢 Công bố Báo cáo tài chính 9T/2026 FRT", "milestone": "Bình quân 1,30 tỷ/shop/tháng; tiền đặt trước vaccine 716,57 tỷ (30/09/2026); tổng 2.985 điểm bán (thực tế T11/2026 chạm mốc ~3.000 shop)"}], "quarterly_provenance_note": "Chuỗi 11 quý (Q1/2024–Q3/2026) khóa theo BCTC hợp nhất FRT. Q1 lấy trực tiếp từ BCTC Q1; Q2 = Lũy kế 6T − Q1; Q3 = Lũy kế 9T − Lũy kế 6T; Q4 = Cả năm 12T − Lũy kế 9T. Tổng cộng từng năm đối soát khớp 100% đến từng tỷ đồng (2024: 25.320 tỷ; 2025: 34.501 tỷ; 9T/2026: 33.408 tỷ).", "longchau_quarterly": [{"quarter": "Q1/2024", "year": 2024, "stores": 1587, "vaccine_centers": 51, "revenue_bn": 5534, "frt_total_rev_bn": 9042, "frt_share_pct": 61.2, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 89, "derivation": "BCTC Q1/2024 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2024 FRT"}, {"quarter": "Q2/2024", "year": 2024, "stores": 1706, "vaccine_centers": 87, "revenue_bn": 5987, "frt_total_rev_bn": 9239, "frt_share_pct": 64.8, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 72, "derivation": "Lũy kế 6T/2024 (11.521) − Q1 (5.534)", "data_tier": "🟢 Công bố BCTC 6T/2024 FRT"}, {"quarter": "Q3/2024", "year": 2024, "stores": 1849, "vaccine_centers": 115, "revenue_bn": 6485, "frt_total_rev_bn": 10376, "frt_share_pct": 62.5, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 197, "derivation": "Lũy kế 9T/2024 (18.006) − 6T (11.521)", "data_tier": "🟢 Công bố BCTC 9T/2024 FRT"}, {"quarter": "Q4/2024", "year": 2024, "stores": 1943, "vaccine_centers": 126, "revenue_bn": 7314, "frt_total_rev_bn": 11447, "frt_share_pct": 63.9, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 169, "derivation": "Cả năm 2024 (25.320) − 9T (18.006)", "data_tier": "🟢 Công bố BCTC 2024 FRT"}, {"quarter": "Q1/2025", "year": 2025, "stores": 2022, "vaccine_centers": 144, "revenue_bn": 8054, "frt_total_rev_bn": 11670, "frt_share_pct": 69.0, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 273, "derivation": "BCTC Q1/2025 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2025 FRT"}, {"quarter": "Q2/2025", "year": 2025, "stores": 2191, "vaccine_centers": 178, "revenue_bn": 8024, "frt_total_rev_bn": 11390, "frt_share_pct": 70.4, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 206, "derivation": "Lũy kế 6T/2025 (16.078) − Q1 (8.054)", "data_tier": "🟢 Công bố BCTC 6T/2025 FRT"}, {"quarter": "Q3/2025", "year": 2025, "stores": 2317, "vaccine_centers": 203, "revenue_bn": 8726, "frt_total_rev_bn": 13110, "frt_share_pct": 66.6, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 325, "derivation": "Lũy kế 9T/2025 (24.804) − 6T (16.078)", "data_tier": "🟢 Công bố BCTC 9T/2025 FRT"}, {"quarter": "Q4/2025", "year": 2025, "stores": 2417, "vaccine_centers": 223, "revenue_bn": 9697, "frt_total_rev_bn": 14913, "frt_share_pct": 65.0, "avg_rev_store_bn": 1.2, "frt_pbt_bn": 415, "derivation": "Cả năm 2025 (34.501) − 9T (24.804)", "data_tier": "🟢 Công bố BCTC 2025 FRT"}, {"quarter": "Q1/2026", "year": 2026, "stores": 2517, "vaccine_centers": 228, "revenue_bn": 10343, "frt_total_rev_bn": 15117, "frt_share_pct": 68.4, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 472, "derivation": "BCTC Q1/2026 trực tiếp", "data_tier": "🟢 Công bố BCTC Q1/2026 FRT"}, {"quarter": "Q2/2026", "year": 2026, "stores": 2639, "vaccine_centers": 236, "revenue_bn": 11105, "frt_total_rev_bn": 15626, "frt_share_pct": 71.1, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 566, "derivation": "Lũy kế 6T/2026 (21.448) − Q1 (10.343)", "data_tier": "🟢 Công bố BCTC 6T/2026 FRT"}, {"quarter": "Q3/2026", "year": 2026, "stores": 2741, "vaccine_centers": 244, "revenue_bn": 11960, "frt_total_rev_bn": 17530, "frt_share_pct": 68.2, "avg_rev_store_bn": 1.3, "frt_pbt_bn": 686, "derivation": "Lũy kế 9T/2026 (33.408) − 6T (21.448)", "data_tier": "🟢 Công bố BCTC 9T/2026 FRT"}], "top3_store_trajectories": {"years": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "provenance_note": "Lưu ý nguồn: Các mốc kiểm chứng từ báo cáo tài chính/thông cáo gồm Long Châu (2019–Q3/2026 chốt 2.741 shop, thực tế T11/2026 chạm ~3.000 shop), Pharmacity (1.118 đỉnh 2022 → 898 cuối 2024 → 1.049 cuối 2025 → ~1.118 năm 2026) và An Khang (527 đỉnh 2023 → 326 cuối 2024 → ~350–380 năm 2025–2026); các năm đệm 2019–2021 và 2023 của Pharmacity là ước lượng nối chuỗi để thấy rõ xu hướng.", "series": [{"name": "FPT Long Châu", "color": "#1967d2", "counts": [32, 200, 400, 1000, 1497, 1943, 2417, 2741], "strategy_tag": "Mở rộng 1 chiều • Phủ 63 tỉnh + Trung tâm Tiêm chủng"}, {"name": "Pharmacity", "color": "#0f766e", "counts": [250, 500, 750, 1118, 1050, 898, 1049, 1118], "strategy_tag": "Đỉnh 1.118 → Cắt gọn 898 (2024) → Phục hồi ~1.118 & Có lãi từ Quý 4/2025"}, {"name": "An Khang (MWG)", "color": "#b91c1c", "counts": [20, 67, 178, 500, 527, 326, 350, 380], "strategy_tag": "Đỉnh 527 → Đóng hơn 200 shop về 326 (2024) để giữ ngưỡng hòa vốn 550 triệu/tháng"}]}, "competitor_comparison": [{"group": "scale", "metric": "Số lượng shop nhà thuốc (2024 → 2026)", "longchau": "1.943 → 2.417 → 2.741 shop (Quý 3/2026; T11/2026: ~3.000 shop)", "pharmacity": "898 → 1.049 → 1.067–1.118 shop (2026)", "ankhang": "326 → ~350–380 shop (từ đỉnh 527 năm 2023)", "source_tag": "Báo cáo tài chính & Thông cáo"}, {"group": "scale", "metric": "Mảng mở rộng & Pháp nhân", "longchau": "244 trung tâm tiêm chủng vaccine (Quý 3/2026)", "pharmacity": "Tập trung nhà thuốc & hàng chăm sóc sức khỏe (Opella)", "ankhang": "Tách riêng pháp nhân Đầu tư Thiện Tâm (vốn 2.200 tỷ)", "source_tag": "Công bố chính thức"}, {"group": "finance", "metric": "Doanh thu chuỗi gần nhất", "longchau": "34.501 tỷ (2025) | 33.408 tỷ (9 tháng 2026, +35%)", "pharmacity": "Chưa công bố: N/A (Công ty tư nhân) • 9 tháng 2025 tăng +32%", "ankhang": "Chưa đóng góp lớn sau khi đóng 40% số shop", "source_tag": "FRT niêm yết / Công ty tư nhân"}, {"group": "finance", "metric": "Doanh thu bình quân / shop / tháng", "longchau": "1,20 tỷ (2024–2025) → 1,30 tỷ/tháng (9 tháng 2026)", "pharmacity": "~450 triệu (2023–2024) → Vượt hòa vốn từ Quý 4/2025", "ankhang": "450–500 triệu (2024) → 540–550 triệu/tháng (sát hòa vốn)", "source_tag": "Báo cáo FRT / Thế Giới Di Động"}, {"group": "finance", "metric": "Biên lãi gộp & Tình hình Lãi/Lỗ", "longchau": "Biên lãi gộp ~22–24%; biên ròng ~2,0–2,9%; có lãi từ 2021", "pharmacity": "Biên lãi gộp ~28,5% sau tái cấu trúc; có lãi từ Quý 4/2025", "ankhang": "Ngưỡng hòa vốn > 550 triệu/tháng; lỗ lũy kế > 1.115 tỷ (2025)", "source_tag": "Báo cáo tài chính / CEO"}, {"group": "strategy", "metric": "Danh mục sản phẩm & Cơ cấu hàng", "longchau": "> 20.000 mã sản phẩm; dẫn đầu thuốc kê đơn bệnh viện", "pharmacity": "Giảm giá > 1.000 mã; chuyển từ hàng tiêu dùng nhanh sang thuốc & thực phẩm chức năng", "ankhang": "55% Thuốc / 45% Thực phẩm chức năng & thiết bị y tế", "source_tag": "Công bố doanh nghiệp"}, {"group": "strategy", "metric": "Tệp khách hàng & Số hóa", "longchau": "33 triệu khách; tiên phong liên kết Sổ sức khỏe điện tử VNeID", "pharmacity": "~13 triệu thành viên tích điểm; dùng AI đọc đơn thuốc", "ankhang": "Tối ưu vận hành nội bộ trong hệ sinh thái Thế Giới Di Động", "source_tag": "Công bố doanh nghiệp"}, {"group": "strategy", "metric": "Dòng tiền & Nguồn vốn chiến lược", "longchau": "716,57 tỷ tiền khách đặt trước vaccine (0% lãi vay, 30/09/2026); quỹ Creador", "pharmacity": "Gọi vốn 50–80 triệu USD từ LeapFrog (2026), SK, Mekong", "ankhang": "Được Tập đoàn Thế Giới Di Động rót vốn 2.200 tỷ", "source_tag": "Báo cáo tài chính / Tin đầu tư"}], "unit_economics_capex": {"store_area_m2": "30 – 60 m² (Tối ưu 40 – 50 m²; chuẩn tối thiểu nhà thuốc 15 m²)", "pharmacists_per_store": "3 – 5 Dược sĩ mỗi shop (1 Dược sĩ Đại học đứng tên chuyên môn)", "capex_total_range": "400 triệu – dưới 1 tỷ VNĐ mỗi shop mở mới", "dio_days_benchmark": "45 – 75 ngày quay vòng tồn kho (hàng tại shop 300 – 600 triệu VNĐ)", "payback_store_level": "Khoảng 6 tháng (vị trí tốt chuẩn Long Châu) đến 12–18 tháng", "capex_breakdown": [{"item": "Tồn kho thuốc & thực phẩm chức năng ban đầu", "min_m": 250, "max_m": 500, "share_pct": 56}, {"item": "Sửa mặt bằng, quầy kệ, tủ lạnh bảo quản, phần mềm", "min_m": 100, "max_m": 200, "share_pct": 23}, {"item": "Đặt cọc & trả trước tiền thuê nhà (3–6 tháng)", "min_m": 30, "max_m": 120, "share_pct": 14}, {"item": "Giấy phép kinh doanh, thẩm định chuẩn nhà thuốc & khác", "min_m": 20, "max_m": 80, "share_pct": 7}], "vaccine_cashflow_engine": [{"period": "Cuối 2025", "centers": 223, "deferred_bn": 466.8, "note": "Doanh thu nhận trước ngắn hạn đạt 466,80 tỷ VNĐ (BCTC 31/12/2025)"}, {"period": "Quý 2/2026", "centers": 236, "deferred_bn": 592.98, "note": "Tăng lên 592,98 tỷ VNĐ (BCTC 30/06/2026) — +27% sau 6 tháng"}, {"period": "Quý 3/2026", "centers": 244, "deferred_bn": 716.57, "note": "Đạt 716,57 tỷ VNĐ (BCTC 30/09/2026) — vốn lưu động 0% lãi vay"}], "vaccine_provenance_note": "Lưu ý: Cuối 2024 Long Châu có 126 trung tâm tiêm chủng nhưng FRT chưa tách thuyết minh riêng khoản tiền đặt trước vaccine; biểu đồ hiển thị 3 mốc có số liệu báo cáo tài chính công bố (466,80 → 592,98 → 716,57 tỷ, tăng +54% sau 9 tháng)."}, "market_sizing": {"vietnam_pharma_market_usd_bn": [{"year": "2024", "value_usd_bn": 7.7, "note": "7,4 – 8,0 tỷ USD (Kênh bán lẻ thuốc không kê đơn ~8,9 tỷ theo IMARC)"}, {"year": "2025", "value_usd_bn": 8.8, "note": "8,5 – 9,0 tỷ USD (Tăng trưởng 10% – 15%/năm)"}, {"year": "2026 (Dự báo)", "value_usd_bn": 10.2, "note": "Dự báo 10 – 16,1 tỷ USD (BMI/Fitch tính gộp bệnh viện + bán lẻ)"}], "channel_share": [{"label": "Nhà thuốc truyền thống (~55.200 điểm / khung 50–62k)", "pct": 92.0, "color": "#94a3b8"}, {"label": "FPT Long Châu (2.741 shop BCTC Q3/2026)", "pct": 4.6, "color": "#1967d2"}, {"label": "Pharmacity (~1.118 shop)", "pct": 1.9, "color": "#0f766e"}, {"label": "An Khang (~380) & Chuỗi khác (~561 shop)", "pct": 1.5, "color": "#b45309"}], "channel_share_note": "Tách rõ 2 cách nhìn thị phần: Tính theo số điểm bán (~60.000 nhà thuốc cả nước), toàn bộ chuỗi hiện đại mới chiếm ~8,0% (Long Châu chiếm 4,6% tại Quý 3/2026; thực tế T11/2026 chạm ~3.000 shop). Tính theo tiền bán lẻ, vì mỗi shop chuỗi bán gấp 2–3 lần nhà thuốc lẻ nên khối chuỗi đã chiếm ~11%–16% (còn hơn 80% thị trường để giành tiếp).", "challenger_note": "Đối thủ mới nổi ở miền Nam — Trung Sơn Pharma (140–200 shop) đặt mục tiêu lên 460 shop sau khi tập đoàn Dongwha (Hàn Quốc) rót 30 triệu USD mua 51% cổ phần.", "consolidation_drivers": ["1. Kết nối VNeID để giữ khách: Lưu sẵn đơn thuốc trên Sổ sức khỏe điện tử giúp bệnh nhân mãn tính quay lại mua đều mỗi tháng.", "2. Hơn 80% thị trường vẫn là nhà thuốc lẻ: Chuỗi lớn nhập hàng số lượng lớn nên có giá vốn tốt hơn, dễ mở rộng sang tỉnh và tuyến huyện.", "3. Tăng lãi nhờ Thực phẩm chức năng & Vaccine: Nâng biên lãi gộp từ 22–24% (Long Châu) tiến gần 28,5% (Pharmacity) và tận dụng tiền khách trả trước gói tiêm."]}, "tab_decisions": {"tab1": "Long Châu chịu chậm 4 năm đầu để tìm công thức có lãi (hòa vốn ở mốc 400 shop năm 2021), sau đó mới mở nhanh lên 2.741 shop (thực tế T11/2026 chạm ~3.000 shop). → Quyết định rút ra: Chỉ mở hàng loạt khi từng shop mẫu đã tự nuôi được mình; không mở ồ ạt trước khi có lãi.", "tab2": "Mở nhanh nhưng thiếu thuốc kê đơn rất dễ kẹt tiền thuê nhà: An Khang phải đóng hơn 200 shop, còn Pharmacity chỉ có lãi lại sau khi nâng biên lãi gộp lên ~28,5%. → Quyết định rút ra: Luôn soi doanh thu từng shop và tiền lời trên mỗi đồng bán ra trước khi đếm số cửa hàng.", "tab3": "Mở 1 shop tốn khoảng 400 triệu đến dưới 1 tỷ (hơn nửa là tiền nhập thuốc), trong khi 244 trung tâm tiêm chủng thu trước của khách 716,57 tỷ không tốn lãi vay. → Quyết định rút ra: Gắn thêm dịch vụ thu tiền trước (gói tiêm, chăm sóc bệnh mãn tính) để giảm vay ngân hàng khi mở rộng.", "tab4": "Hơn 92% số nhà thuốc cả nước (~55.200 điểm) vẫn là nhà thuốc lẻ truyền thống; toàn bộ các chuỗi hiện đại mới chiếm ~8,0% số điểm bán nhưng đã thu về 11%–16% tiền bán lẻ. → Quyết định rút ra: Cuộc đua 2026–2030 là kéo khách từ nhà thuốc lẻ nhờ giá nhập tốt, sổ sức khỏe VNeID và thực phẩm chức năng lãi cao.", "tab5": "Mỗi shop phải trả đều khoảng 115 triệu/tháng (tiền thuê mặt bằng + lương 3–5 Dược sĩ) bất kể bán đắt hay ế. → Quyết định rút ra: Kéo 4 thanh trượt bên trái để tìm ngưỡng doanh thu và biên lãi an toàn trước khi duyệt tiền mở thêm shop."}, "glossary": [{"term": "Báo cáo tài chính (BCTC)", "plain": "Tài liệu doanh nghiệp niêm yết công bố định kỳ về doanh thu, lợi nhuận, tài sản và dòng tiền."}, {"term": "Biên lợi nhuận gộp (%)", "plain": "Phần trăm tiền lời còn lại sau khi lấy doanh thu trừ đi giá vốn nhập thuốc và hàng hóa."}, {"term": "Biên lợi nhuận ròng (%)", "plain": "Phần trăm tiền lãi thực sự mang về sau khi đã trừ hết giá vốn, tiền thuê nhà, lương nhân viên và thuế."}, {"term": "Vốn mở mới 1 shop (CAPEX)", "plain": "Toàn bộ tiền bỏ ra ban đầu để mở 1 shop nhà thuốc: nhập tồn kho đầu kỳ, sửa chữa quầy kệ, đặt cọc thuê nhà, giấy phép."}, {"term": "Chi phí vận hành (Định phí + Biến phí)", "plain": "Gồm Định phí cố định mỗi tháng (tiền nhà, lương Dược sĩ, điện lạnh) và Biến phí tăng giảm theo doanh số (giao hàng, kho tổng, trụ sở)."}, {"term": "Số ngày quay vòng tồn kho (DIO)", "plain": "Số ngày trung bình tính từ lúc nhập thuốc vào kho cho đến khi bán hết thu tiền về."}, {"term": "Chuẩn nhà thuốc (GPP / GSP)", "plain": "Bộ tiêu chuẩn bắt buộc của Bộ Y tế về bảo quản và bán thuốc đạt chất lượng, phải có Dược sĩ Đại học đứng tên."}, {"term": "Quy đổi cả năm (12 tháng)", "plain": "Lấy số liệu thực tế 9 tháng đầu năm nhân cho 12 rồi chia 9 để ước lượng nhịp độ cả năm khi so sánh với các năm tròn."}, {"term": "GMROI (Lãi gộp trên vốn tồn kho)", "plain": "Cho biết mỗi 1 đồng tiền vốn chôn trong hàng tồn kho tạo ra bao nhiêu đồng lợi nhuận gộp mỗi năm; chuẩn chuỗi bán lẻ khỏe thường đạt từ 2,0 lần trở lên."}, {"term": "Chi phí giữ tồn kho (13%/năm)", "plain": "Tổng chi phí ẩn phải trả chỉ vì giữ hàng nằm trong kho (gồm 10% chi phí vốn tài chính, 2% kho bãi điện lạnh, 0,5% giảm giá thất thoát và 0,5% vận chuyển bốc xếp)."}], "deep_insights": [{"id": "ins_frt_lifeline", "tab": "tab1", "title": "1. Long Châu kéo cả FPT Retail thoát lỗ (2023 → 9T/2026)", "body": "Cứu nguy năm 2023: Khi FShop hụt hơi làm FPT Retail lỗ 294 tỷ, riêng Long Châu vẫn tăng +66% lên 15.888 tỷ (gánh nửa công ty).\nĐảo chiều tăng lãi mạnh: Lãi trước thuế toàn công ty bật từ lỗ sang lãi 527 tỷ (2024) → 1.219 tỷ (2025) → 1.724 tỷ chỉ trong 9 tháng 2026."}, {"id": "ins_scale_vs_sssg", "tab": "tab1", "title": "2. Mở thêm 798 shop mà doanh thu mỗi shop vẫn tăng — cần lưu ý 2 điểm", "body": "Sức bán tăng cùng quy mô: Mở thêm 798 shop (+41%) từ cuối 2024 đến Quý 3/2026, doanh thu bình quân vẫn nhích từ 1,20 lên 1,30 tỷ/shop/tháng.\nDoanh thu đang gộp tiêm chủng: Số công bố bao gồm cả 244 trung tâm tiêm chủng, nên nếu chia tổng doanh thu cho riêng số shop sẽ cao hơn thực tế.\nĐiểm mù cần theo dõi: Báo cáo công khai chưa tách sức tăng của riêng shop cũ mở trên 12 tháng (SSSG) và chưa trừ yếu tố tăng giá (bán lẻ VN tăng giá khoảng 5,5% năm 2026)."}, {"id": "ins_margin_tradeoff", "tab": "tab2", "title": "3. Chênh 5% biên lãi với Pharmacity: Dư địa lãi lớn nhưng có đánh đổi", "body": "Khác biệt nhóm hàng: Pharmacity lãi gộp ~28,5% nhờ bán nhiều thực phẩm chức năng, cao hơn mức ~22–24% của Long Châu (vốn mạnh thuốc kê đơn).\nTiềm năng tăng lãi: Trên quy mô ~44.544 tỷ/năm, cứ tăng thêm 2% biên lãi sẽ có thêm tới ~890 tỷ lãi gộp/năm (trước khi trừ chi phí tư vấn và bán hàng thêm).\nRủi ro cần tránh: Nếu tăng giá thuốc kê đơn quá tay để lấy biên lãi, shop dễ mất khách bệnh mãn tính đang kéo doanh thu 1,30 tỷ/tháng."}, {"id": "ins_vaccine_float", "tab": "tab3", "title": "4. 716,57 tỷ khách đặt trước Vaccine: Nguồn tiền dùng không tốn lãi vay", "body": "Hiểu đúng bản chất: Đây là doanh thu nhận trước ngắn hạn — khách trả trước tiền gói tiêm nhiều mũi, công ty phải tiêm trả dần nên chưa phải tiền lãi bỏ túi.\nTăng đều qua các quý: Khoản tiền khách gửi trước tăng từ 466,8 tỷ (cuối 2025) → 592,98 tỷ (Quý 2/2026) → 716,57 tỷ (30/09/2026).\nLợi ích thực tế: Lượng vốn 0% lãi vay này ngang tiền mở mới khoảng 1.020 shop (~700 triệu/shop), giúp giảm mạnh tiền vay ngân hàng."}, {"id": "ins_inventory_cash_paradox", "tab": "tab3", "title": "5. Nghịch lý Quý 3/2026: Lãi 1.724 tỷ nhưng dòng tiền kinh doanh âm 1.356 tỷ", "body": "Tiền đang nằm trong kho hàng: Tồn kho toàn FPT Retail tăng lên 15.577 tỷ (+3.650 tỷ từ đầu năm) để nạp hàng mở shop mới và mùa cao điểm — hàng nằm kho trung bình ~96–98 ngày (1 đồng tồn kho tạo ~0,92–0,94 đồng lãi gộp/năm).\nKhông căng thanh khoản như vẻ ngoài: Công ty vay ngắn hạn 14.229 tỷ nhưng đang gửi ngân hàng 11.784 tỷ, nên nợ vay ròng thực chất chỉ còn 2.445 tỷ.\nCơ hội thu hồi tiền mặt: Theo chuẩn chi phí giữ tồn 13%/năm (~2.025 tỷ/năm), chỉ cần bán nhanh hơn 10 ngày tồn kho sẽ thu về ngay ~1.559 tỷ tiền mặt và tiết kiệm ~203 tỷ/năm."}], "inventory_cashflow_frt": {"scope_note": "Số tồn kho này tính gộp cả FPT Retail (Long Châu + FShop + kho tổng) vì báo cáo Quý 3/2026 không tách riêng kho của từng chuỗi.", "inventory_q3_2026_bn": 15577, "inventory_start_2026_bn": 11927, "inventory_q2_2026_bn": 14908, "inventory_provision_q3_2026_bn": 123.36, "inventory_ytd_increase_bn": 3650, "revenue_q3_2026_bn": 17530, "cogs_q3_2026_bn": 14031, "gross_profit_q3_2026_bn": 3499, "revenue_9m_2026_bn": 48273, "cogs_9m_2026_bn": 38618, "gross_profit_9m_2026_bn": 9655, "payables_q3_2026_bn": 6428, "cfo_9m_2026_bn": -1356, "pbt_9m_2026_bn": 1724, "short_debt_q3_2026_bn": 14229, "cash_and_deposits_q3_2026_bn": 11784, "fin_income_9m_2026_bn": 540, "dso_est_days": 3, "carrying_cost_pct": 13.0, "data_privacy_law_note": "Bảo vệ dữ liệu 33 triệu khách & VNeID: Từ 01/01/2026, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 có hiệu lực (Điều 8 phạt tối đa 5% doanh thu năm trước nếu tự ý chuyển dữ liệu ra nước ngoài) — doanh nghiệp phải xin và lưu sự đồng ý của khách trước khi phân tích dữ liệu cá nhân.", "carrying_cost_breakdown": [{"item": "Tài chính (vốn nằm trong hàng / lãi vay)", "pct": 10.0, "color": "#0f3d8a"}, {"item": "Kho bãi (mặt bằng, điện lạnh GSP, nhân sự trông kho)", "pct": 2.0, "color": "#1e73be"}, {"item": "Giảm giá, thất thoát, hàng cận hạn / lỗi mốt", "pct": 0.5, "color": "#d97706"}, {"item": "Vận chuyển, bốc xếp điều chuyển nội bộ", "pct": 0.5, "color": "#0f766e"}], "retail_3co_benchmark_note": "Ví dụ chuẩn bán lẻ (Nguyễn Duy Linh — cùng doanh số 100 tỷ, giá vốn 80 tỷ): Công ty A tồn 18 tỷ (81 ngày, phí 2,34 tỷ) vs Công ty C tồn 22 tỷ (99 ngày, phí 2,86 tỷ) → chênh 520 triệu/năm (0,52% doanh số) mà khách không thấy thêm giá trị.", "quick_formula_note": "Kiểm nhanh mỗi tháng: Số ngày tồn = (Tồn kho cuối tháng ÷ Giá vốn tháng) × 30. Quản trị tồn kho trả lời đúng 2 câu: Khi nào đặt (ROP) và Đặt bao nhiêu (OTB / FEFO).", "inventory_governance": {"accountability_law": {"headline": "Tất cả cửa hàng bán xấu = Lỗi Ngành hàng; Một cửa hàng bán xấu = Lỗi Vận hành", "detail": "Ngành hàng là bộ phận chọn mã, mua hàng, chia hàng. Nếu toàn chuỗi cùng bán kém mà gọi từng cửa hàng trưởng lên họp là gọi nhầm người; chỉ khi 1 shop bán kém giữa mặt bằng chung ổn định mới là lỗi thực thi tại điểm bán."}, "traffic_light_rule": {"green": "Xanh: Tồn nằm giữa Sàn (Min) và Trần (Max) — kệ đủ hàng, không đọng vốn.", "yellow": "Vàng: Tồn sắp chạm Sàn hoặc sắp chạm Trần — cảnh báo sớm để điều chỉnh đặt/chuyển hàng.", "red": "Đỏ: Dưới Sàn (nguy cơ đứt hàng, trống kệ) hoặc Vượt Trần (chôn vốn, cận hạn/xả giảm giá). Không thiết lập Sàn và Trần thì đèn cảnh báo vô nghĩa.", "floor_def": "Sàn (Min): Mức tồn thấp nhất để kệ không bị trống trong thời gian chờ giao hàng (Sức bán/ngày × Thời gian giao).", "ceiling_def": "Trần (Max): Mức tồn cao nhất được phép giữ, phải khớp sức chứa kệ (Planogram) để tránh hàng kẹt kho sau và cận hạn FEFO.", "phantom_inventory_note": "Cảnh giác Bẫy tồn ảo (Phantom Inventory): Tồn trên phần mềm (System In-Stock) khác Đủ hàng trên kệ (OSA) khi hàng kẹt kho sau, thất thoát hoặc đặt sai vị trí."}, "five_kpis": [{"id": "dio", "name": "1. Số ngày tồn (DIO)", "formula": "Tồn kho ÷ Sức bán 1 ngày", "owner": "Ngành hàng", "benchmark": "Kệ 1 shop: 45–75 ngày; Hợp nhất FRT Q3/2026: ~100 ngày", "action": "Đèn đỏ vượt Trần → siết mua vào, đẩy xả mã chậm quay"}, {"id": "turnover", "name": "2. Vòng quay tồn kho", "formula": "Giá vốn hàng bán ÷ Tồn bình quân", "owner": "Ngành hàng", "benchmark": "Khỏe: 5–8 vòng/năm (chuỗi dược chuẩn); GMROI ≥ 2,0 lần", "action": "Vòng quay giảm nhiều tuần liên tiếp → rà soát cơ cấu mã chậm"}, {"id": "osa", "name": "3. Đủ hàng trên kệ (OSA)", "formula": "Số ô có hàng ÷ Số ô trong danh sách mã", "owner": "Cửa hàng", "benchmark": "Chuẩn quốc tế: Mã chủ lực ≥ 98%, đuôi dài 85%–90% (TB ngành 91%–93%)", "action": "Soi lệch tồn ảo kho sau – kệ bán; bổ sung kệ trong ngày"}, {"id": "core_oos", "name": "4. Hết hàng mã chủ lực (Core OOS)", "formula": "Tỷ lệ mã bán chạy nhất (nhóm A) bị đứt hàng", "owner": "Ngành hàng & Kho", "benchmark": "Chuẩn quốc tế: OOS ≤ 2%; quy tắc tìm nguyên nhân gốc trong 24 giờ", "action": "Cấm đứt mã trụ cột (Top 20% doanh số); ưu tiên chia hàng và tồn an toàn"}, {"id": "carrying_cost", "name": "5. Chi phí giữ tồn kho", "formula": "13% × Giá trị tồn kho mỗi năm", "owner": "Ban giám đốc", "benchmark": "Tài chính 10% + Kho bãi 2% + Hao hụt 0,5% + Vận chuyển 0,5% (~2.025 tỷ/năm trên 15.577 tỷ FRT)", "action": "Khóa trần ngân sách tồn kho toàn chuỗi & gắn thưởng theo vòng quay tiền mặt"}], "six_weekly_questions": [{"no": 1, "question": "Bán bao nhiêu so với chỉ tiêu?", "focus": "Xác định độ lệch doanh số theo ngành hàng trước khi soi từng cửa hàng."}, {"no": 2, "question": "Lãi gộp so với kế hoạch?", "focus": "Kiểm soát bán bằng giảm giá hay bán đúng cơ cấu hàng có biên lợi nhuận."}, {"no": 3, "question": "Tồn bao nhiêu, quy ra bao nhiêu ngày bán?", "focus": "Đối chiếu số ngày tồn thực tế với ngưỡng Sàn – Trần của từng nhóm hàng."}, {"no": 4, "question": "Mua vào bao nhiêu, có tăng nhanh hơn bán không?", "focus": "Cảnh báo đỏ: Mua tăng nhanh hơn bán nhiều tuần liền sẽ làm kho phình to (như tồn FRT Q3/2026 tăng +3.650 tỷ làm CFO âm -1.356 tỷ) và buộc phải xả giảm giá cuối vụ.", "highlight": true}, {"no": 5, "question": "Tuần này mua gì, vì sao?", "focus": "Mọi đơn nhập mới phải chứng minh bằng sức bán, tồn an toàn và kế hoạch mở rộng."}, {"no": 6, "question": "Mã nào dọn?", "focus": "Quyết định dứt khoát mã tồn lâu/cận hạn để thu hồi tiền mặt và giải phóng ô kệ."}], "six_chain_links": [{"step": 1, "title": "Quy hoạch hàng hóa", "detail": "Chốt bao nhiêu mã (SKU), phân bổ danh mục vào từng nhóm cửa hàng."}, {"step": 2, "title": "Định mức trưng bày", "detail": "Mỗi mã đặt mấy chiếc để kệ đủ bộ (Planogram) và không dồn ứ kho sau."}, {"step": 3, "title": "Tồn để bán (Sàn)", "detail": "Khóa ngưỡng tồn tối thiểu (Min) để kệ không trống trong thời gian chờ hàng về."}, {"step": 4, "title": "Tồn tổng (Trần)", "detail": "Khóa ngưỡng tồn tối đa (Max) được phép giữ nhằm chặn chôn vốn và cận hạn."}, {"step": 5, "title": "Đặt, chia, chuyển hàng", "detail": "Vận hành nhịp mua hàng (OTB/ROP), chia hàng từ kho tổng và luân chuyển nội bộ."}, {"step": 6, "title": "Chỉ số & Đèn cảnh báo", "detail": "Đứng cuối cùng: phải quy hoạch xong mắt xích 1–5 mới biết sửa từ đâu khi đèn bật đỏ."}], "sources_note": "Tổng hợp khung vận hành thực chiến Nâng Tầm Bán Lẻ (Nguyễn Duy Linh) kết hợp chuẩn bán lẻ quốc tế về OSA (≥ 98% mã chủ lực), Core SKU OOS (≤ 2%, xử lý trong 24h), Bẫy tồn ảo (Phantom Inventory) và đối chiếu BCTC hợp nhất FRT Q3/2026."}}, "simulator_defaults": {"stores": 2741, "rev_per_store_bn": 1.3, "gross_margin_pct": 23.5, "vaccine_centers": 244, "fixed_opex_per_store_m": 115, "variable_opex_pct": 11.5, "breakeven_floor_m": 550, "deferred_per_center_bn": 2.937, "safety_matrix_config": {"margins": [21.0, 23.5, 26.0], "revs_m": [550, 900, 1100, 1300]}, "presets": [{"id": "lc_2026", "label": "Mức chốt BCTC Q3/2026 (2.741 shop • 1,30 tỷ/tháng)", "stores": 2741, "rev_per_store_bn": 1.3, "gross_margin_pct": 23.5, "vaccine_centers": 244}, {"id": "lc_2027_scale", "label": "Kịch bản mốc 3.000 shop cuối 2026 (Biên gộp 25,5%)", "stores": 3000, "rev_per_store_bn": 1.3, "gross_margin_pct": 25.5, "vaccine_centers": 280}, {"id": "ankhang_floor", "label": "Thử áp lực ngưỡng hòa vốn An Khang (350 shop • 550 triệu/tháng)", "stores": 350, "rev_per_store_bn": 0.55, "gross_margin_pct": 21.0, "vaccine_centers": 0}, {"id": "retail_300_opt", "label": "Mô hình chuỗi 300 shop tối ưu (900 triệu/tháng • Biên gộp 27%)", "stores": 300, "rev_per_store_bn": 0.9, "gross_margin_pct": 27.0, "vaccine_centers": 20}]}};
 
-let SIDEBAR_COLLAPSED_DESKTOP = false;
+let SIDEBAR_COLLAPSED_DESKTOP = true;
 let SIDEBAR_DRAWER_OPEN = false;
+let THEME_POPOVER_OPEN = false;
+
+function toggleThemePopover(forceOpen) {
+  THEME_POPOVER_OPEN = (typeof forceOpen === 'boolean') ? forceOpen : !THEME_POPOVER_OPEN;
+  const pop = document.getElementById('themePopover');
+  const btn = document.getElementById('btnThemeMenu');
+  _setClassFlag(pop, 'open', THEME_POPOVER_OPEN);
+  if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', THEME_POPOVER_OPEN ? 'true' : 'false');
+}
 
 function isOverlaySidebarMode() {
   const w = (typeof window !== 'undefined' && typeof window.innerWidth === 'number') ? window.innerWidth : 1440;
@@ -745,6 +858,7 @@ function switchTemplate(tplName, btnEl) {
   document.documentElement.setAttribute('data-template', tplName);
   document.querySelectorAll('.tpl-btn').forEach(function(b) { b.classList.remove('active'); });
   if (btnEl) btnEl.classList.add('active');
+  toggleThemePopover(false);
   syncSidebarUI();
 }
 
@@ -760,6 +874,9 @@ function switchTab(tabId, btnEl) {
   document.querySelectorAll('.mda-tab-btn, .nav-item').forEach(function(b) {
     b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
   });
+  const kpiEl = document.getElementById('headlineKpiRow');
+  _setClassFlag(kpiEl, 'kpi-compact', tabId !== 'tab_overview');
+  toggleThemePopover(false);
   renderHeadlines();
   closeSidebarDrawer();
 }
@@ -951,8 +1068,11 @@ function renderHeadlines() {
     items[4].sub = 'Đệm vốn 0% lãi vay (chốt 30/09/2026)';
     items[5].sub = 'Tích hợp VNeID (chốt Q3/2026)';
   }
-  document.getElementById('headlineKpiRow').innerHTML = items.map(function(k) {
-    return '<div class="kpi-box ' + k.cls + '"><div class="k-lbl">' + k.label + '</div><div class="k-val">' + k.value + '</div><div class="k-sub">' + k.sub + '</div></div>';
+  const kpiRowEl = document.getElementById('headlineKpiRow');
+  _setClassFlag(kpiRowEl, 'kpi-compact', ACTIVE_TAB !== 'tab_overview');
+  kpiRowEl.innerHTML = items.map(function(k, idx) {
+    const heroCls = (ACTIVE_TAB === 'tab_overview' && (idx === 2 || idx === 3)) ? ' kpi-hero' : '';
+    return '<div class="kpi-box ' + k.cls + heroCls + '"><div class="k-lbl">' + k.label + '</div><div class="k-val">' + k.value + '</div><div class="k-sub">' + k.sub + '</div></div>';
   }).join('');
 }
 
@@ -1452,48 +1572,62 @@ function renderTab3() {
   // Inventory & Cash Conversion Cycle (FRT Q3/2026 Consolidated)
   const inv = CASE_DATA.inventory_cashflow_frt || {};
   const invBn = inv.inventory_q3_2026_bn || 15577;
+  const invStart = inv.inventory_start_2026_bn || 11927;
+  const invQ2 = inv.inventory_q2_2026_bn || 14908;
   const invInc = inv.inventory_ytd_increase_bn || 3650;
   const cogsQ3 = inv.cogs_q3_2026_bn || 14031;
   const gpQ3 = inv.gross_profit_q3_2026_bn || 3499;
+  const cogs9m = inv.cogs_9m_2026_bn || 38618;
+  const gp9m = inv.gross_profit_9m_2026_bn || 9655;
   const payQ3 = inv.payables_q3_2026_bn || 6428;
+  const shortDebt = inv.short_debt_q3_2026_bn || 14229;
+  const cashDep = inv.cash_and_deposits_q3_2026_bn || 11784;
+  const netShortDebt = shortDebt - cashDep;
+  const finInc9m = inv.fin_income_9m_2026_bn || 540;
   const dsoDays = inv.dso_est_days || 3;
   const dioDays = (invBn / cogsQ3) * 90;
+  const invAvgQ3 = (invQ2 + invBn) / 2;
+  const dioAvgQ3 = (invAvgQ3 / cogsQ3) * 90;
+  const invAvg9m = (invStart + invBn) / 2;
+  const dioAvg9m = (invAvg9m / cogs9m) * 270;
   const dpoDays = (payQ3 / cogsQ3) * 90;
   const cccDays = dioDays + dsoDays - dpoDays;
   const gmroiAnn = (gpQ3 * 4) / invBn;
+  const gmroiAvgQ3 = (gpQ3 * 4) / invAvgQ3;
+  const gmroiAvg9m = (gp9m * 12 / 9) / invAvg9m;
   const carryPct = inv.carrying_cost_pct || 13.0;
   const carryTotalBn = invBn * (carryPct / 100);
   const cashFreed10d = (invBn / dioDays) * 10;
   const carrySaved10d = cashFreed10d * (carryPct / 100);
 
   let invHtml = '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;">' +
-    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;">' +
-      '<div style="font-size:11px;font-weight:700;color:#475569;">TỒN KHO HỢP NHẤT FRT (Q3/2026)</div>' +
+    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;">' +
+      '<div style="font-size:11px;font-weight:700;color:#475569;">HÀNG TỒN KHO TOÀN FPT RETAIL (Q3/2026)</div>' +
       '<div style="font-size:19px;font-weight:800;color:#0f3d8a;">' + invBn.toLocaleString('vi-VN') + ' tỷ</div>' +
-      '<div style="font-size:11.5px;color:#334155;">Tăng +' + invInc.toLocaleString('vi-VN') + ' tỷ so với đầu năm</div>' +
+      '<div style="font-size:12px;color:#334155;">Tăng +' + invInc.toLocaleString('vi-VN') + ' tỷ so với đầu năm (~' + invStart.toLocaleString('vi-VN') + ' tỷ)</div>' +
     '</div>' +
-    '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:9px 11px;">' +
-      '<div style="font-size:11px;font-weight:700;color:#92400e;">CHU KỲ TIỀN MẶT (CCC)</div>' +
+    '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;">' +
+      '<div style="font-size:11px;font-weight:700;color:#92400e;">SỐ NGÀY VỐN NẰM TRONG KHO (CCC)</div>' +
       '<div style="font-size:19px;font-weight:800;color:#92400e;">~' + Math.round(cccDays) + ' ngày</div>' +
-      '<div style="font-size:11.5px;color:#78350f;">Tồn ' + Math.round(dioDays) + ' + Thu ' + dsoDays + ' − Trả NCC ' + Math.round(dpoDays) + ' ngày</div>' +
+      '<div style="font-size:12px;color:#78350f;">Tồn ~' + Math.round(dioDays) + ' + Thu ' + dsoDays + ' − Trả chậm NCC ~' + Math.round(dpoDays) + ' ngày • DIO bình quân Q3: ~' + Math.round(dioAvgQ3) + ' • 9T: ~' + Math.round(dioAvg9m) + ' ngày</div>' +
     '</div>' +
-    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;">' +
-      '<div style="font-size:11px;font-weight:700;color:#475569;">GMROI QUY ĐỔI NĂM (LÃI GỘP / TỒN)</div>' +
-      '<div style="font-size:19px;font-weight:800;color:#b91c1c;">~' + gmroiAnn.toFixed(2).replace('.', ',') + ' lần</div>' +
-      '<div style="font-size:11.5px;color:#334155;">Chuẩn khỏe ≥ 2,0 lần (hiện bị kéo xuống bởi hàng mở mới)</div>' +
+    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;">' +
+      '<div style="font-size:11px;font-weight:700;color:#475569;">HIỆU QUẢ VỐN TỒN KHO (GMROI)</div>' +
+      '<div style="font-size:19px;font-weight:800;color:#b91c1c;">~' + gmroiAvgQ3.toFixed(2).replace('.', ',') + ' lần</div>' +
+      '<div style="font-size:12px;color:#334155;">1 đồng tồn kho sinh ~' + gmroiAvgQ3.toFixed(2).replace('.', ',') + ' đồng lãi gộp/năm (9T ~' + gmroiAvg9m.toFixed(2).replace('.', ',') + '; chuẩn khỏe ≥ 2,0)</div>' +
     '</div>' +
-    '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:9px 11px;">' +
-      '<div style="font-size:11px;font-weight:700;color:#991b1b;">NGHỊCH LÝ DÒNG TIỀN 9 THÁNG 2026</div>' +
+    '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:10px 12px;">' +
+      '<div style="font-size:11px;font-weight:700;color:#991b1b;">LÃI TRÊN SỔ NHƯNG TIỀN ĐANG NẰM KHO</div>' +
       '<div style="font-size:19px;font-weight:800;color:#991b1b;">CFO ' + (inv.cfo_9m_2026_bn || -1356).toLocaleString('vi-VN') + ' tỷ</div>' +
-      '<div style="font-size:11.5px;color:#7f1d1d;">Lãi trước thuế +' + (inv.pbt_9m_2026_bn || 1724).toLocaleString('vi-VN') + ' tỷ nhưng tiền kẹt vào tồn kho</div>' +
+      '<div style="font-size:12px;color:#7f1d1d;">Lãi trước thuế +' + (inv.pbt_9m_2026_bn || 1724).toLocaleString('vi-VN') + ' tỷ nhưng đã chi tiền nhập thêm hàng</div>' +
     '</div>' +
   '</div>';
 
   // CCC Horizontal Bar SVG
   const cccBars = [
-    { lbl: 'Số ngày tồn kho (DIO)', val: Math.round(dioDays), col: '#1e73be', pillBg: '#ffffff', pillBrd: '#cbd5e1', pillTxt: '#334155' },
-    { lbl: 'Trừ ngày nợ nhà cung cấp (DPO)', val: Math.round(dpoDays), col: '#0f766e', pillBg: '#ffffff', pillBrd: '#cbd5e1', pillTxt: '#334155' },
-    { lbl: 'Vốn tự có phải tài trợ (CCC)', val: Math.round(cccDays), col: '#b45309', pillBg: '#fffbeb', pillBrd: '#fcd34d', pillTxt: '#92400e' }
+    { lbl: 'Hàng nằm kho trung bình (DIO)', val: Math.round(dioDays), col: '#1e73be', pillBg: '#ffffff', pillBrd: '#cbd5e1', pillTxt: '#334155' },
+    { lbl: 'Được trả chậm nhà cung cấp (DPO)', val: Math.round(dpoDays), col: '#0f766e', pillBg: '#ffffff', pillBrd: '#cbd5e1', pillTxt: '#334155' },
+    { lbl: 'Số ngày phải tự ứng vốn (CCC)', val: Math.round(cccDays), col: '#b45309', pillBg: '#fffbeb', pillBrd: '#fcd34d', pillTxt: '#92400e' }
   ];
   let cSvg = '<svg viewBox="0 0 540 112" width="100%" height="108">';
   cccBars.forEach(function(cb, idx) {
@@ -1507,7 +1641,15 @@ function renderTab3() {
   });
   cSvg += '</svg>';
   invHtml += cSvg;
-  invHtml += '<div style="font-size:11px;color:#475569;margin-top:4px;"><strong>Ranh giới số liệu:</strong> ' + (inv.scope_note || '') + ' Khác với tồn trên kệ 1 shop (45–75 ngày) vì gộp thêm FShop &amp; kho tổng.</div>';
+  invHtml += '<div style="background:#f0fdfa;border:1px solid #5eead4;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:12px;color:#115e59;line-height:1.5;">' +
+    '<strong>Tiền gửi bù nợ vay (30/09/2026):</strong> Vay ngắn hạn <strong>' + shortDebt.toLocaleString('vi-VN') + ' tỷ</strong> nhưng đang gửi ngân hàng <strong>' + cashDep.toLocaleString('vi-VN') + ' tỷ</strong> → Nợ vay ròng thực chỉ còn <strong>' + netShortDebt.toLocaleString('vi-VN') + ' tỷ</strong> (tiền lãi gửi ngân hàng 9 tháng hơn ' + finInc9m.toLocaleString('vi-VN') + ' tỷ).' +
+  '</div>';
+  if (inv.data_privacy_law_note) {
+    invHtml += '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:12px;color:#0f3d8a;line-height:1.5;">' +
+      '<strong>Lưu ý pháp lý dữ liệu:</strong> ' + inv.data_privacy_law_note +
+    '</div>';
+  }
+  invHtml += '<div style="font-size:11.5px;color:#475569;margin-top:6px;"><strong>Lưu ý phạm vi:</strong> ' + (inv.scope_note || '') + ' Khác với hàng trưng trên kệ 1 shop (45–75 ngày) vì gộp thêm FShop và kho tổng.</div>';
   document.getElementById('chartInventoryFlow').innerHTML = invHtml;
 
   // Carrying Cost 13%/year Card
@@ -1607,12 +1749,18 @@ function renderTab3() {
 
 function renderDecisionsAndGlossary() {
   const dec = CASE_DATA.tab_decisions || {};
-  const mapIds = [['decTab1', 'tab1'], ['decTab2', 'tab2'], ['decTab3', 'tab3'], ['decTab4', 'tab4'], ['decTab5', 'tab5']];
+  const mapIds = [
+    ['decTab1', 'tab1', 'BƯỚC 01 / 05 • Long Châu thắng nhờ mở nhanh hay nhờ bán tốt?'],
+    ['decTab2', 'tab2', 'BƯỚC 02 / 05 • Vì sao 2 đối thủ lớn từng phải đóng shop hàng loạt?'],
+    ['decTab3', 'tab3', 'BƯỚC 03 / 05 • Tiền mở shop, tiền khách đặt trước Vaccine và tồn kho đang ra sao?'],
+    ['decTab4', 'tab4', 'BƯỚC 04 / 05 • Thị trường nhà thuốc còn dư địa bao nhiêu đến năm 2030?'],
+    ['decTab5', 'tab5', 'BƯỚC 05 / 05 • Mỗi shop cần bán bao nhiêu tiền và biên lãi mấy % thì có lãi?']
+  ];
   mapIds.forEach(function(pair) {
     const el = document.getElementById(pair[0]);
     if (el && dec[pair[1]]) {
       const formatted = String(dec[pair[1]]).replace('→ Quyết định rút ra:', '<br><strong>👉 Quyết định rút ra:</strong>');
-      el.innerHTML = '<strong>💡 Điểm cần nhớ:</strong> ' + formatted;
+      el.innerHTML = '<div class="verdict-eyebrow">' + pair[2] + '</div><strong>💡 Tóm tắt nhanh:</strong> ' + formatted;
     }
   });
   const gl = CASE_DATA.glossary || [];
@@ -1629,8 +1777,21 @@ function renderInsights() {
   const t1 = all.filter(function(x) { return x.tab === 'tab1'; });
   const t2 = all.filter(function(x) { return x.tab === 'tab2'; });
   const t3 = all.filter(function(x) { return x.tab === 'tab3'; });
+  const fmtBody = function(bodyStr) {
+    const lines = String(bodyStr || '').split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+    if (lines.length <= 1) {
+      return '<div>' + (lines[0] || '') + '</div>';
+    }
+    return '<ul class="insight-list">' + lines.map(function(ln) {
+      const idx = ln.indexOf(':');
+      if (idx > 0 && idx < 45) {
+        return '<li><strong>' + ln.slice(0, idx + 1) + '</strong>' + ln.slice(idx + 1) + '</li>';
+      }
+      return '<li>' + ln + '</li>';
+    }).join('') + '</ul>';
+  };
   const mkCard = function(item) {
-    return '<div class="insight-card"><h5>📌 ' + item.title + '</h5><div>' + item.body + '</div></div>';
+    return '<div class="insight-card"><h5>📌 ' + item.title + '</h5>' + fmtBody(item.body) + '</div>';
   };
   const e1 = document.getElementById('insTab1');
   const e2 = document.getElementById('insTab2');
@@ -1785,6 +1946,31 @@ function runSim() {
     '<div class="kpi-box" style="border:1px solid #cbd5e1;"><div class="k-lbl">LỢI NHUẬN RÒNG ƯỚC TÍNH</div><div class="k-val" style="color:' + (netProfitBn > 0 ? '#15803d' : '#b91c1c') + ';">' + netSign + Math.round(netProfitBn).toLocaleString('vi-VN') + ' tỷ</div><div class="k-sub">Biên ròng: ' + netMarginPct.toFixed(2).replace('.', ',') + '% | Chi phí vận hành: ' + opexRatioPct.toFixed(1).replace('.', ',') + '%</div></div>' +
     '<div class="kpi-box" style="border:1px solid #cbd5e1;"><div class="k-lbl">TIỀN ĐẶT TRƯỚC VACCINE</div><div class="k-val" style="color:#0f766e;">' + Math.round(deferredBn).toLocaleString('vi-VN') + ' tỷ</div><div class="k-sub">' + vaccine + ' trung tâm tiêm chủng</div></div>';
 
+  const baseStores = def.stores || 2741;
+  const baseRevPerStore = def.rev_per_store_bn || 1.3;
+  const baseMargin = def.gross_margin_pct || 23.5;
+  const baseVac = def.vaccine_centers || 244;
+  const baseRevBn = baseStores * baseRevPerStore * 12;
+  const baseNetBn = baseRevBn * (baseMargin / 100) - (baseStores * (fixedPerStoreM / 1000) * 12 + baseRevBn * (varOpexPct / 100));
+  const baseDefBn = baseVac * (def.deferred_per_center_bn || 2.937);
+  const dRev = Math.round(annualRevBn - baseRevBn);
+  const dNet = Math.round(netProfitBn - baseNetBn);
+  const dVac = Math.round(deferredBn - baseDefBn);
+  const fmtDelta = function(v) {
+    if (v === 0) return '<strong style="color:#0f3d8a;">= 0 tỷ (Mốc Q3/2026)</strong>';
+    const col = v > 0 ? '#15803d' : '#b91c1c';
+    const sg = v > 0 ? '+' : '';
+    return '<strong style="color:' + col + ';">' + sg + v.toLocaleString('vi-VN') + ' tỷ</strong>';
+  };
+  const deltaEl = document.getElementById('simDeltaStrip');
+  if (deltaEl) {
+    deltaEl.innerHTML = '<div class="delta-strip">' +
+      '<div class="delta-pill"><span>Δ Doanh thu năm vs Q3/2026</span>' + fmtDelta(dRev) + '</div>' +
+      '<div class="delta-pill"><span>Δ Lãi ròng năm vs Q3/2026</span>' + fmtDelta(dNet) + '</div>' +
+      '<div class="delta-pill"><span>Δ Tiền đặt trước Vaccine vs Q3/2026</span>' + fmtDelta(dVac) + '</div>' +
+    '</div>';
+  }
+
   const revM = revPerStore * 1000;
   const floorM = def.breakeven_floor_m || 550;
   let alertCls = 'alert-ok';
@@ -1826,7 +2012,17 @@ function runSim() {
     bSvg += '<text x="' + (x + 46) + '" y="156" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">' + b.lbl + '</text>';
   });
   bSvg += '</svg>';
-  bSvg += '<div style="font-size:11px;color:#475569;margin-top:4px;">Định phí cố định <strong>' + fixedPerStoreM + ' triệu/shop/tháng</strong> (mặt bằng + 3–5 Dược sĩ + chuẩn bảo quản) + Biến phí kho tổng <strong>' + varOpexPct.toFixed(1).replace('.', ',') + '%</strong> doanh thu.</div>';
+  const beStoreM = marginPct > 0 ? Math.round(fixedPerStoreM / (marginPct / 100)) : 0;
+  const beChainM = marginPct > varOpexPct ? Math.round(fixedPerStoreM / ((marginPct - varOpexPct) / 100)) : null;
+  const fmtBeM = function(v) {
+    if (v === null) return 'Không thể hòa vốn (biên ≤ biến phí)';
+    return v >= 1000 ? (v / 1000).toFixed(2).replace('.', ',') + ' tỷ/tháng' : v.toLocaleString('vi-VN') + ' triệu/tháng';
+  };
+  bSvg += '<div style="font-size:11.5px;color:#475569;margin-top:4px;">Chi phí cố định <strong>' + fixedPerStoreM + ' triệu/shop/tháng</strong> (thuê nhà + lương 3–5 Dược sĩ + điện lạnh) + Chi phí kho tổng &amp; trụ sở <strong>' + varOpexPct.toFixed(1).replace('.', ',') + '%</strong> doanh thu.</div>';
+  bSvg += '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3d8a;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12px;color:#1e293b;line-height:1.55;">' +
+    '<div><strong>Hai mức hòa vốn ở biên lãi ' + marginPct.toFixed(1).replace('.', ',') + '%:</strong> Đủ nuôi riêng 1 shop (Four-Wall) ≈ <strong>' + fmtBeM(beStoreM) + '</strong> • Đủ nuôi cả kho tổng &amp; trụ sở (All-In) ≈ <strong>' + fmtBeM(beChainM) + '</strong>.</div>' +
+    '<div style="margin-top:4px;color:#334155;">So nhanh 3 chuỗi: Biên <strong>21,0%</strong> (An Khang) → 548 triệu nuôi shop / <strong>1,21 tỷ</strong> có lãi cả chuỗi • Biên <strong>23,5%</strong> (Long Châu) → 489 triệu / <strong>958 triệu</strong> • Biên <strong>28,5%</strong> (Pharmacity) → 404 triệu / <strong>677 triệu</strong>. Tiền thuê nhà nên dưới 10% doanh thu (trên 15% là báo động).</div>' +
+  '</div>';
   document.getElementById('simBridgeSvg').innerHTML = bSvg;
 
   const mxCfg = def.safety_matrix_config || { margins: [21.0, 23.5, 26.0], revs_m: [550, 900, 1100, 1300] };
@@ -1866,9 +2062,19 @@ function runSim() {
 function renderAll() {
   try {
     if (typeof localStorage !== 'undefined') {
-      SIDEBAR_COLLAPSED_DESKTOP = (localStorage.getItem('lc_sidebar_collapsed') === '1');
+      const saved = localStorage.getItem('lc_sidebar_collapsed');
+      SIDEBAR_COLLAPSED_DESKTOP = (saved === null) ? true : (saved === '1');
     }
   } catch (e) {}
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function(ev) {
+      if (!THEME_POPOVER_OPEN) return;
+      const wrap = document.getElementById('themeMenuWrap');
+      if (wrap && ev && ev.target && wrap.contains && !wrap.contains(ev.target)) {
+        toggleThemePopover(false);
+      }
+    });
+  }
   syncSidebarUI();
   renderTab1FilterBar();
   renderTab2FilterBar();
